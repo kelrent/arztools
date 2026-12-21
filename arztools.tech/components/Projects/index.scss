@@ -1,0 +1,235 @@
+.projects {
+  position: relative;
+
+  .projects-container {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+    z-index: 10;
+    will-change: opacity, transform;
+  }
+
+  .projects-title {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .projects-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .project-card {
+    cursor: pointer;
+    position: relative;
+    border: 1px solid #222;
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    min-width: 300px;
+    max-width: 500px;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+    will-change: opacity, transform;
+
+    @media (max-width: 768px) {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .project-hover-img {
+      z-index: -1;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+      pointer-events: none;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .project-card:hover .project-hover-img {
+      opacity: 0.15;
+    }
+
+    &:hover .project-hover-img {
+      bottom: -50px;
+      opacity: 0.25;
+    }
+
+    .project-content {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+
+      .project-logo {
+        background: transparent;
+        padding: 6px;
+        border-radius: 12px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: background 0.3s ease;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+      }
+
+      .project-info {
+        display: flex;
+        flex-direction: column;
+
+        h3 {
+          font-size: 20px;
+          font-weight: 700;
+          margin: 0;
+        }
+
+        .project-online {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-top: 4px;
+
+          .online-count {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2e75fa;
+          }
+
+          .online-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #2e75fa;
+            border-radius: 50%;
+          }
+
+          .online-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+          }
+        }
+      }
+    }
+  }
+}
+
+.statistics {
+  position: relative;
+
+  &__container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+    position: relative;
+    z-index: 10;
+  }
+
+  &__block {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+    @media (min-width: 768px) {
+      padding: 32px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: center;
+      gap: 48px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__value {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+
+    @media (min-width: 768px) {
+      font-size: 40px;
+    }
+
+    &--total {
+      color: white;
+    }
+
+    &--online {
+      color: #2e75fa;
+    }
+  }
+
+  &__label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  &__divider {
+    display: none;
+
+    @media (min-width: 768px) {
+      display: block;
+      width: 1px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  &__online-wrapper {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    position: relative;
+  }
+
+  &__online-number {
+    position: relative;
+    overflow: hidden;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    background-color: #2e75fa;
+    border-radius: 50%;
+    margin-left: 12px;
+    margin-bottom: 10px;
+  }
+}

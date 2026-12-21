@@ -1,0 +1,9 @@
+.osp
+public/img/avatars/*
+grpAll/*
+
+config.php
+
+*.log
+*.txt
+!crons_to_install.txt

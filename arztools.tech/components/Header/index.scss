@@ -1,0 +1,143 @@
+.header {
+  position: relative;
+  z-index: 100;
+
+  @media (max-width: 780px) {
+    position: fixed;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @media (max-width: 780px) {
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(20px);
+      padding: 16px 24px;
+      background: rgb(0, 0, 0, 0.7);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+  }
+
+  .buttons-header {
+    display: flex;
+    gap: 16px;
+
+    @media (max-width: 780px) {
+      display: none;
+    }
+  }
+
+  .logo-container {
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .logo {
+    height: 32px;
+
+    @media (min-width: 768px) {
+      height: 40px;
+    }
+  }
+
+  nav.nav {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: none;
+
+    @media (max-width: 780px) {
+      display: flex;
+    }
+
+    button {
+      background: black;
+      border: 1px solid #222;
+      color: white;
+      border-radius: 50%;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+    }
+  }
+
+  .mobile-menu-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+  }
+
+  .mobile-menu-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 80%;
+    max-width: 300px;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid #222;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    padding-top: 80px;
+
+    .drawer-header {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      button {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.2s ease;
+        &:hover {
+          opacity: 0.7;
+        }
+      }
+    }
+
+    .drawer-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+
+      .btn {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 14px 20px;
+        font-size: 16px;
+      }
+    }
+  }
+}

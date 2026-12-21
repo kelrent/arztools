@@ -1,0 +1,93 @@
+.btn {
+  font-family: "Roboto", sans-serif;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  background: transparent;
+  outline: none;
+  display: flex;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  text-decoration: none;
+  font-size: 16px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  & .button-content {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 8px;
+  }
+
+  & .button-icon {
+    aspect-ratio: 1/1;
+    font-size: 20px;
+    margin: 0;
+    padding: 0;
+    color: white;
+  }
+
+  &.fill {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  &.disabled {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  &.secondary {
+    background: black;
+    border: 1px solid #222;
+
+    &.selected {
+      background: #191919;
+    }
+
+    &:hover {
+      background: #303030;
+      border: 1px solid #303030;
+    }
+  }
+
+  &.default {
+    background: #191919;
+    outline: 1px rgba(255, 255, 255, 0.1) solid;
+    outline-offset: -1px;
+
+    &:hover {
+      background: #303030;
+    }
+  }
+
+  &.dark {
+    background: black;
+
+    &:hover {
+      background: rgba(255, 255, 255);
+
+      & .button-text {
+        color: black;
+      }
+    }
+  }
+
+  &.primary {
+    background: #2e75fa;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+
+    & .button-text {
+      color: black;
+    }
+
+    &:hover {
+      background: #245dc7;
+      border: none;
+    }
+  }
+}

@@ -1,4 +1,37 @@
-/database.zip /arizona_*.sql /database_schema/*.tmp
+# Dependencies
+node_modules/
+vendor/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+config/envs.php
+config/local.php
+.npmrc
+
+# Credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.session
+*.session-journal
+credentials.json
+service-account*.json
+cookies.json
+cookies.txt
+
+# Runtime
+logs/
+*.log
+cache/
+sessions/
+tmp/
+
+# Local utilities
+/merge_repos.ps1
+
+# Database dumps
 /database.zip
 /arizona_*.sql
-/database_schema/*.tmp

@@ -1,0 +1,22 @@
+# Конфигурация с чувствительными данными
+app/config/env.php
+
+# Другие файлы окружения
+.env
+.env.local
+.env.*.local
+
+# IDE и редакторы
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Логи
+*.log
+logs/
+
+# Временные файлы
+tmp/
+temp/
