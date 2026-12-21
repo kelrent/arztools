@@ -1,0 +1,6 @@
+envs.php
+img/auth/avatars/*
+tools/arizona/beta/*
+tools/rodina/beta/*
+logs/*
+*.cookie.txt

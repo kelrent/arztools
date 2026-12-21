@@ -1,0 +1,9 @@
+export { default as MessageCreateEventVK } from './message/create';
+export { default as MessageButtonEventVK } from './message/button';
+export { default as MessageEventEventVK } from './message/event';
+export { default as ChatInviteUserByUserEventVK } from './chat/inviteByUser';
+export { default as ChatInviteUserByLinkEventVK } from './chat/inviteByLink';
+export { default as ChatInviteUserAnyEventVK } from './chat/invite';
+export { default as ChatKickUserEventVK } from './chat/kick';
+export { default as WallPostNewEventVK } from './wall/post_new';
+export { default as GroupJoinEventVK } from './group/join';

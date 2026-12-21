@@ -1,0 +1,403 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DB_DSN_VKBOT")
+}
+
+generator json {
+  provider = "prisma-json-types-generator"
+}
+
+model Records {
+  /// ID записи
+  id        Int      @id @default(autoincrement())
+  /// Количество
+  count     Int      @default(0)
+  /// Дата создания
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+
+  @@map("records")
+}
+
+model Links {
+  /// ID ссылки
+  id   Int    @id @default(autoincrement())
+  /// Ссылка
+  link String
+
+  @@map("links")
+}
+
+model UsersVK {
+  /// ID пользователя
+  id              Int      @id @default(autoincrement())
+  /// VK пользователя
+  vkId            Int      @unique @map("vk_id")
+  /// Является ли модератором
+  isModerator     Boolean  @default(false) @map("is_moderator")
+  /// Количество баллов
+  score           Int      @default(0)
+  /// Получил ли значок
+  isBadgeReceived Boolean  @default(false) @map("is_badge_received")
+  /// Дата последнего сообщения
+  lastMessage     DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("last_message") @db.DateTime(0)
+  /// Дата создания пользователя
+  createdAt       DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+
+  @@map("users")
+}
+
+enum ModeratorAction {
+  KICK /// Кик из беседы
+  MUTE /// Выдача мута
+  UNMUTE /// Снятие мута
+  MSGDEL /// Удаление сообщения
+  PINMSG /// Закрепление сообщения
+  UNPINMSG /// Открепление сообщения
+  ADDLINK /// Добавление ссылки в список разрешённых
+  DELLINK /// Удаление ссылки из списка разрешённых
+  INVITE /// Инвайт в беседу
+  AFKKICK /// Исключение всех забаненых участников беседы
+}
+
+model ModerationLog {
+  /// ID действия
+  id          Int             @id @default(autoincrement())
+  /// VK модератора
+  moderatorId Int             @map("moderator_id")
+  /// Тип действия
+  action      ModeratorAction
+  /// Номер беседы
+  chatId      Int             @map("chat_id")
+  /// Время действия
+  dateTime    DateTime        @default(dbgenerated("CURRENT_TIMESTAMP")) @map("datetime") @db.DateTime(0)
+  /// VK пользователя
+  userId      Int?            @map("user_id")
+  /// Дополнительный контент
+  content     String?         @db.VarChar(4098)
+
+  @@map("moderation_log")
+}
+
+model Errors {
+  /// ID ошибки
+  id        String   @id @default(uuid())
+  /// ID чата из VK
+  chatId    Int?     @map("chat_id")
+  /// ID автора
+  authorId  Int?     @map("author_id")
+  /// Информация об ошибке
+  errorInfo Json?    @default("{}") @map("error_info")
+  /// Дебаг инфа
+  debugInfo Json?    @default("{}") @map("debug_info")
+  /// Дата создания
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+
+  @@map("errors")
+}
+
+model Keyboards {
+  /// ID записи
+  id        Int      @id @default(autoincrement())
+  /// ID беседы
+  peerId    Int      @unique @map("peer_id")
+  /// Клавиатура
+  keyboard  Json     @default("{\"buttons\":[[]]}")
+  /// Удалена ли клавиатура
+  isDeleted Boolean  @default(false) @map("is_deleted")
+  /// Создание клавиатуры
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+
+  @@map("keyboards")
+}
+
+enum TypeForum {
+  /// SAMP
+  samp
+  /// Arizona Mobile
+  mobile
+  /// CRMP
+  crmp
+}
+
+model Forum {
+  /// ID записи
+  id            Int             @id @default(autoincrement())
+  /// Тип форума (samp, mobile, crmp)
+  type          TypeForum       @default(samp)
+  /// ID сервера
+  number        Int             @unique
+  /// Название сервера
+  name          String
+  /// URL основного раздела (forum/XXX)
+  mainUrl       String?         @map("main_url")
+  /// URL технического раздела (forum/XXX)
+  techUrl       String?         @map("tech_url")
+  /// Название технического раздела
+  techName      String?         @map("tech_name")
+  forumSections ForumSections[]
+
+  @@map("forum")
+}
+
+model ForumSections {
+  /// ID записи
+  id      Int    @id @default(autoincrement())
+  /// ID форума
+  forumId Int    @map("forum_id")
+  /// Форум
+  forum   Forum  @relation(fields: [forumId], references: [id])
+  /// Название раздела
+  name    String
+  /// Ссылка на раздел (forum/XXX)
+  url     String
+
+  @@unique([forumId, url])
+  @@map("forum_sections")
+}
+
+model ForumAliases {
+  /// ID записи
+  id       Int    @id @default(autoincrement())
+  /// [string[]]
+  name     Json   @default("[]") /// JSON названий
+  /// [string[]]
+  value    Json   @default("[]") /// JSON значений
+  /// Уровень доступа
+  level    Int    @default(0)
+  /// Полное название
+  fullName String @map("full_name")
+
+  @@map("forum_aliases")
+}
+
+model Discord {
+  /// ID пользователя
+  id             String    @id @unique
+  /// Тег пользователя
+  username       String
+  /// ID Auth
+  authId         Int?      @unique @map("auth_id")
+  /// Является бустером?
+  isBoost        Boolean   @default(false) @map("is_boost")
+  /// Баллы за нахождение в войсе
+  voiceBalls     Float     @default(0) @map("voice_balls")
+  /// Общее время в войсе
+  total          Int       @default(0)
+  /// Последнее подключение в войс
+  lastConnection DateTime? @map("last_connection") @db.DateTime(0)
+  /// Время последнего сеанса (в секундах)
+  lastSession    Int       @default(0) @map("last_session")
+  /// Баллы за сообщения
+  messageBalls   Float     @default(0) @map("message_balls")
+
+  @@map("discord_users")
+}
+
+model TechQuestions {
+  /// ID обращения
+  id         Int       @id @default(autoincrement())
+  /// Закрыто ли обращение
+  isClosed   Boolean   @default(false) @map("is_closed")
+  /// Является ли обращение связанное игрой
+  isGame     Boolean   @default(false) @map("is_game")
+  /// Проверено ли обращение
+  isChecked  Boolean   @default(false) @map("is_checked")
+  /// ID автора
+  quested    String    @map("quested") @db.VarChar(1111)
+  /// Уровень
+  lvl        Int       @default(0)
+  /// Никнеймы
+  nickname   Json?     @default("[]") @map("nickname")
+  /// Номер сервера
+  server     Int
+  /// Текст обращения
+  text       String    @db.Text
+  /// ID кто закрыл обращение
+  closedId   Int?      @map("closed_id")
+  /// Текст закрытия
+  closedText String?   @map("closed_text") @db.VarChar(1111)
+  /// Дата создания
+  createdAt  DateTime  @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+  /// Дата закрытия
+  closedAt   DateTime? @map("closed_at") @db.DateTime(0)
+
+  @@map("techquestions")
+}
+
+model TechAdmins {
+  /// ID админа
+  id        Int      @id @default(autoincrement())
+  /// ID Vk
+  vkId      Int      @unique @map("vk_id")
+  /// ID Discord
+  discordId String?  @unique @map("discord_id")
+  /// Номер сервера
+  server    Int
+  /// Должность
+  post      String?
+  /// Никнейм
+  nickname  String?  @unique
+  /// Почта
+  email     String?  @unique
+  /// Доступ
+  access    Int      @default(-1)
+  /// Дата создания
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+  /// Дата обновления
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("updated_at") @db.DateTime(0)
+
+  @@map("techadmins")
+}
+
+model TechSheets {
+  /// ID записи
+  id        Int      @id @unique @default(autoincrement())
+  /// Название таблицы
+  name      String
+  /// ID таблицы
+  sheetId   String   @unique @map("sheet_id")
+  /// Номер сервера
+  server    Int      @default(0)
+  /// Дата создания
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+
+  @@map("techsheets")
+}
+
+model Guild {
+  /// ID сервера
+  id           String        @id @unique @db.VarChar(32)
+  /// Название сервера
+  name         String        @db.VarChar(32)
+  /// Префикс сервера
+  prefix       String        @default("/") @db.VarChar(2)
+  /// Дата создание
+  createdAt    DateTime      @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+  /// Конфиг логов
+  loggerConfig LoggerConfig?
+
+  @@map("discord_guilds")
+}
+
+model LoggerConfig {
+  /// ID сервера (основной ключ)
+  id        String              @id @unique @db.VarChar(32)
+  /// Включен ли модуль логирования
+  enabled   Boolean             @default(false)
+  /// Связь с моделью `Guild`
+  guild     Guild               @relation(fields: [id], references: [id])
+  /// Список событий логирования
+  events    LoggerEventConfig[]
+  /// Дата последнего обновления
+  updatedAt DateTime            @updatedAt
+
+  @@map("discord_config_logger")
+}
+
+model LoggerEventConfig {
+  /// Уникальный ID
+  id        Int          @id @default(autoincrement())
+  /// ID сервера
+  loggerId  String       @map("logger_id")
+  /// Конфигурация логгера
+  logger    LoggerConfig @relation(fields: [loggerId], references: [id], onDelete: Cascade)
+  /// Тип события (например, "messageDelete", "guildUpdate")
+  eventType LogEventType @map("event_type")
+  /// Включен ли логгер для этого события
+  enabled   Boolean      @default(false)
+  /// [string[]]
+  channels  Json         @default("[]") /// Каналы для логирования
+  /// Дата последнего обновления
+  updatedAt DateTime     @updatedAt
+
+  @@map("discord_config_logger_events")
+}
+
+enum LogEventType {
+  /// Пользователь зашел в голосовой канал
+  JOIN_VOICE
+  /// Пользователь вышел из голосового канала
+  LEFT_VOICE
+  /// Пользователь был перемещен в другой голосовой канал
+  MOVE_VOICE
+  /// Пользователь был замьючен / размьючен
+  MUTE_VOICE
+  /// Создана новая роль
+  ROLE_CREATE
+  /// Удалена роль
+  ROLE_DELETE
+  /// Обновлена роль (изменение прав, названия и т. д.)
+  ROLE_UPDATE
+  /// Создан новый эмодзи
+  EMOJI_CREATE
+  /// Удален эмодзи
+  EMOJI_DELETE
+  /// Обновлен эмодзи
+  EMOJI_UPDATE
+  /// Пользователь был забанен на сервере
+  GUILD_BAN_ADD
+  /// Пользователь был разбанен
+  GUILD_BAN_REMOVE
+  /// Обновлены настройки сервера
+  GUILD_UPDATE
+  /// Создано новое приглашение
+  INVITE_CREATE
+  /// Удалено приглашение
+  INVITE_DELETE
+  /// Создан новый канал
+  CHANNEL_CREATE
+  /// Удален канал
+  CHANNEL_DELETE
+  /// Обновлены настройки канала
+  CHANNEL_UPDATE
+  /// Сообщение удалено
+  MESSAGE_DELETE
+  /// Сообщение отредактировано
+  MESSAGE_UPDATE
+  /// Массовое удаление сообщений
+  MESSAGE_DELETE_BULK
+  /// Создан новый стикер
+  STICKER_CREATE
+  /// Удален стикер
+  STICKER_DELETE
+  /// Обновлен стикер
+  STICKER_UPDATE
+  /// Новый участник зашел на сервер
+  GUILD_MEMBER_ADD
+  /// Участник покинул сервер
+  GUILD_MEMBER_REMOVE
+  /// Обновлен профиль участника (роль, ник, аватар и т. д.)
+  GUILD_MEMBER_UPDATE
+}
+
+enum Project {
+  ARIZONA
+  RODINA
+  ALL
+}
+
+model TechConferences {
+  /// ID записи
+  id         Int      @id @default(autoincrement())
+  /// Название
+  name       String
+  /// ID беседы
+  peerId     Int      @unique @map("peer_id")
+  /// ID беседы для юзербота
+  peerUserId Int      @unique @map("peer_user_id")
+  /// Мутить ли новых участников?
+  needMute Boolean    @unique @map("need_mute") @default(false)
+  /// Тип проекта
+  type       Project
+  /// [number[]]
+  access     Json     @default("[]") /// Access
+  /// Создание беседы
+  createdAt  DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+
+  @@map("techconferences")
+}
