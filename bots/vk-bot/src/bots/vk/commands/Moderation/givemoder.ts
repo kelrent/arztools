@@ -50,7 +50,7 @@ class GiveModerCommand extends BaseCommand {
       .send({
         user_id: memberId,
         random_id: getRandomId(),
-        message: '😎 Вы были назначены модератором чатов Arizona Tools!\nДоступные команды: /help moder'
+        message: '😎 Вы были назначены модератором чатов Zeno Tools!\nДоступные команды: /help moder'
       })
       .catch(noop);
   }

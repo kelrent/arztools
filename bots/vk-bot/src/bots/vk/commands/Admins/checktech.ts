@@ -29,7 +29,7 @@ class CheckTechCommand extends BaseCommand {
   protected async cmd(ctx: MessageContext, args: string[]): Promise<void> {
     const conference = await conferenceService.getConference(ctx.peerId - 2_000_000_000);
     if (!conference) {
-      await SendVK.warn(ctx, 'Беседа не зарегистрирована в Arizona Admins');
+      await SendVK.warn(ctx, 'Беседа не зарегистрирована в Zeno Tools');
       return;
     }
 

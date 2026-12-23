@@ -65,7 +65,7 @@ class JoinCommand extends BaseCommand {
     const gameInfo = await toolsService.getDetailInfoUser(ctx.userdata.authUser.id);
 
     if (!gameInfo) {
-      await SendVK.danger(ctx, 'Похоже, вы не пользователь Arizona Tools 😧');
+      await SendVK.danger(ctx, 'Похоже, вы не пользователь Zeno Tools 😧');
       return;
     }
 
@@ -75,7 +75,7 @@ class JoinCommand extends BaseCommand {
 
       await SendVK.danger(
         ctx,
-        `Последний вход в игру зафиксирован с аккаунта ${gameInfo.nick} (Сервер: ${serverName}) ${strDays} назад\n\nДля того, чтобы попасть в беседу администраторов, пожалуйста, зайдите в игру с Arizona Tools и попробуйте еще раз`
+        `Последний вход в игру зафиксирован с аккаунта ${gameInfo.nick} (Сервер: ${serverName}) ${strDays} назад\n\nДля того, чтобы попасть в беседу администраторов, пожалуйста, зайдите в игру с Zeno Tools и попробуйте еще раз`
       );
       return;
     }

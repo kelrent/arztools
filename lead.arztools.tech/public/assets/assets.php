@@ -78,9 +78,9 @@ function headerBlock($user)
                     }
                     ?>
                     <hr class="m-0 ms-2">
-                    <a href="https://admin.arztools.tech/" target="_blank" class="nav_link" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="Arizona Admins">
+                    <a href="https://admin.arztools.tech/" target="_blank" class="nav_link" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="Zeno Tools">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span class="nav_name">Arizona Admins</span>
+                        <span class="nav_name">Zeno Tools</span>
                     </a>
                 </div>
             </div>

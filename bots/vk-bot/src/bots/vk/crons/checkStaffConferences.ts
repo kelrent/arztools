@@ -12,7 +12,7 @@ class CheckStaffConferences extends BaseCron {
       data: {
         name: 'checkStaffConferences',
         time: '0 * * * *',
-        description: 'Проверка конференции руководства Arizona Admins',
+        description: 'Проверка конференции руководства Zeno Tools',
         startOnAppStart: false
       },
       settings: undefined,

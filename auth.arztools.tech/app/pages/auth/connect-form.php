@@ -1,5 +1,5 @@
 <?php
-$auth_redirect = 'https://auth.arztools.tech/connect-form';
+$auth_redirect = 'http://auth.zeno.localhost:8082/connect-form';
 $discord_url = "https://discord.com/api/oauth2/authorize?client_id=" . DS_APP_ID . "&redirect_uri=" . $auth_redirect . "&response_type=code&scope=identify&state=discord-connect";
 
 $connect_msg = "";
@@ -37,7 +37,7 @@ if (isset($_GET['code']) && isset($_GET['state']) && $_GET['state'] == 'vk-conne
 
         if ($is_exist) {
             arz_session_unset($DB);
-            arz_get_exit('Подключенный VK уже привязан к аккаунту ' . $is_exist['login'] . ' [#' . $is_exist['id'] . '].<br>Попробуйте авторизоваться через VK или обратитесь в <a target="_blank" href="https://arztools.tech/links/ds">поддержку</a>');
+            arz_get_exit('Подключенный VK уже привязан к аккаунту ' . $is_exist['login'] . ' [#' . $is_exist['id'] . '].<br>Попробуйте авторизоваться через VK или обратитесь в <a target="_blank" href="http://127.0.0.1:3000/links/ds">поддержку</a>');
         }
 
         $stmt = $DB->prepare("UPDATE `users` SET `vk_id` = :vk_id, `vk_name` = :vk_name WHERE `id` = :id");
@@ -121,7 +121,7 @@ if (isset($_GET['code']) && isset($_GET['state']) && $_GET['state'] == 'vk-conne
     if (isset($check_discord_exists[0])) {
         arz_session_unset($DB);
 
-        arz_get_exit('Подключенный Discord уже привязан к аккаунту ' . $check_discord_exists[0]['login'] . ' [#' . $check_discord_exists[0]['id'] . '].<br>Попробуйте авторизоваться через Discord или обратитесь в <a target="_blank" href="https://arztools.tech/links/ds">поддержку</a>');
+        arz_get_exit('Подключенный Discord уже привязан к аккаунту ' . $check_discord_exists[0]['login'] . ' [#' . $check_discord_exists[0]['id'] . '].<br>Попробуйте авторизоваться через Discord или обратитесь в <a target="_blank" href="http://127.0.0.1:3000/links/ds">поддержку</a>');
     }
 
     $query = "UPDATE `users` SET `ds_name` = :ds_name, `ds_id` = :ds_id WHERE `id` = :id";
@@ -195,6 +195,6 @@ if (!$_USER['vk_id']) {
         </div>
     </div>
     <div class="m-0">
-        <a href="https://arztools.tech/links/ds">Техническая поддержка</a>
+        <a href="http://127.0.0.1:3000/links/ds">Техническая поддержка</a>
     </div>
 </div>

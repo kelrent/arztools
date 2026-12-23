@@ -5,7 +5,7 @@ class EnvLoader
     private static array $variables = [];
     private static bool $loaded = false;
 
-    public static function load(string $filePath = null): void
+    public static function load(?string $filePath = null): void
     {
         if (self::$loaded) {
             return;

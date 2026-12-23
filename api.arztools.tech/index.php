@@ -21,7 +21,7 @@ register_shutdown_function(function (): void {
 });
 
 const ROUTES = [
-    // Arizona Tools API
+    // Zeno Tools API
     "/auth"             => ["path" => "routes/tools/auth.php", "methods" => ["POST"]],
     "/updateInfo"       => ["path" => "routes/tools/update.php", "methods" => ["POST"]],
     "/reptools"         => ["path" => "routes/tools/appeals.php", "methods" => ["POST"]],
@@ -37,7 +37,7 @@ const ROUTES = [
     "/save_report"      => ["path" => "routes/tools/save_report.php", "methods" => ["POST"]],
     "/vice_info"        => ["path" => "routes/tools/vice_info.php", "methods" => ["POST"]],
 
-    // Arizona Admins API
+    // Zeno Tools API
     "/admins/users"     => ["path" => "routes/admins/users.php", "methods" => ["POST"]],
 
     // Tech Section API
@@ -67,7 +67,7 @@ const ROUTES = [
 ];
 
 try {
-    require __DIR__ . "/config/envs.php";
+    require (getenv('ZENO_SITE') ? __DIR__.'/../local/api-env.php' : __DIR__.'/config/envs.php');
     require __DIR__ . "/lib/rb.php";
     require __DIR__ . "/lib/redis.php";
     require __DIR__ . "/util/functions.php";
@@ -80,7 +80,7 @@ try {
         foreach (DB_NAMES as $db_key => $db_name) {
             R::addDatabase(
                 $db_key,
-                "mysql:host=localhost;dbname={$db_name};charset=utf8mb4",
+                "mysql:host=127.0.0.1;dbname={$db_name};charset=utf8mb4",
                 DB_LOGIN,
                 DB_PASSWORD
             );

@@ -15,7 +15,7 @@ export default function Header({ isMobileMenuOpen, toggleMobileMenu, isMobile })
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
           >
-            <img src="/logo.svg" alt="Arizona Tools" className="logo" href="#" />
+            <img src="/logo.svg" alt="Zeno Tools" className="logo" href="#" />
           </motion.div>
         </div>
 
@@ -28,21 +28,15 @@ export default function Header({ isMobileMenuOpen, toggleMobileMenu, isMobile })
           >
             <Button
               className="secondary"
-              href={"https://auth.arztools.tech"}
+              href={"http://auth.zeno.localhost:8082"}
               icon={<LogIn size={20} />}
               text={"Личный кабинет"}
             ></Button>
             <Button
               className="secondary"
-              href={"https://admin.arztools.tech"}
+              href={"http://admin.zeno.localhost:8081"}
               icon={<ShieldEllipsis size={20} />}
               text={"Admins"}
-            ></Button>
-            <Button
-              className="secondary"
-              href={"https://lead.arztools.tech"}
-              icon={<User size={20} />}
-              text={"Leaders"}
             ></Button>
           </motion.div>
         )}
@@ -80,23 +74,16 @@ export default function Header({ isMobileMenuOpen, toggleMobileMenu, isMobile })
               <div className="drawer-content">
                 <Button
                   className="secondary fill"
-                  href={"https://auth.arztools.tech"}
+                  href={"http://auth.zeno.localhost:8082"}
                   icon={<LogIn size={20} />}
                   text={"Личный кабинет"}
                   onClick={toggleMobileMenu}
                 ></Button>
                 <Button
                   className="secondary fill"
-                  href={"https://admin.arztools.tech"}
+                  href={"http://admin.zeno.localhost:8081"}
                   icon={<ShieldEllipsis size={20} />}
                   text={"Admins"}
-                  onClick={toggleMobileMenu}
-                ></Button>
-                <Button
-                  className="secondary fill"
-                  href={"https://lead.arztools.tech"}
-                  icon={<User size={20} />}
-                  text={"Leaders"}
                   onClick={toggleMobileMenu}
                 ></Button>
               </div>

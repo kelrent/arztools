@@ -12,7 +12,7 @@ class AJoinCommand extends BaseCommand {
     super({
       data: {
         name: 'ajoin',
-        description: 'Вступить в беседу руководства Arizona Admins'
+        description: 'Вступить в беседу руководства Zeno Tools'
       },
       beforeExecute: [],
       settings: {
@@ -32,7 +32,7 @@ class AJoinCommand extends BaseCommand {
 
   protected async cmd(ctx: MessageContext): Promise<void> {
     if (!ctx.userdata.adminUser) {
-      await SendVK.danger(ctx, 'Ваш аккаунт не найден в системе Arizona Admins!');
+      await SendVK.danger(ctx, 'Ваш аккаунт не найден в системе Zeno Tools!');
       return;
     }
 
@@ -54,12 +54,12 @@ class AJoinCommand extends BaseCommand {
           user_id: ctx.senderId,
           visible_messages_count: 250
         });
-        await SendVK.success(ctx, 'Успешное добавление в беседу руководства Arizona Admins!');
+        await SendVK.success(ctx, 'Успешное добавление в беседу руководства Zeno Tools!');
       }
     } catch (error) {
       if (error instanceof APIError) {
         if (error.code === 15) {
-          await SendVK.warn(ctx, 'Вы уже состоите в конференции руководства Arizona Admins, либо вышли из неё самостоятельно');
+          await SendVK.warn(ctx, 'Вы уже состоите в конференции руководства Zeno Tools, либо вышли из неё самостоятельно');
           return;
         }
 
@@ -67,7 +67,7 @@ class AJoinCommand extends BaseCommand {
         await SendVK.warn(
           ctx,
           [
-            '⚠️ Не удалось добавить Вас в конференцию руководства Arizona Admins!',
+            '⚠️ Не удалось добавить Вас в конференцию руководства Zeno Tools!',
             `Ошибка VK: ${error.message}`,
             '',
             '💡 Возможные причины:',

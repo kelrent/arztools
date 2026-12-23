@@ -95,7 +95,10 @@ if (isset($_SESSION['userId'])) {
 		$user = R::findone('users', 'vkid = ?', [$_SESSION['userId']]);
 		if ($user) {
 			if ($user->accept == 0) {
-				if (!isMessagesFromGroupAllowed($_SESSION['userId'])) {
+                if (!$user->registration || $user->regtime <= time() || (int)$server !== (int)$user->server) {
+                    return echoResponse(new Response(true, "Нужно действующее разрешение admreg на этот сервер."));
+                }
+				if (!getenv('ZENO_SITE') && !isMessagesFromGroupAllowed($_SESSION['userId'])) {
 					return echoResponse(new Response(true, "Разрешите отправку сообщений от сообщества https://vk.ru/arztools/"));
 				}
 
@@ -105,9 +108,11 @@ if (isset($_SESSION['userId'])) {
 
 				$plus = $lvl + 1;
 				$amass = R::findone('serverlist', 'id = ?', [$server]);
-				$upmassive = json_decode($amass->$lvlvalue, true)["{$plus}"];
+				$upmassive = json_decode($amass->$lvlvalue, true)["{$plus}"] ?? ["days"=>0];
 
-				$userinfo = $VK_BOT->userInfo($_SESSION['userId'], ["photo_200"]);
+				$userinfo = getenv('ZENO_SITE') ?
+                    ['first_name'=>$_SESSION['first_name'],'last_name'=>'','photo_200'=>$_SESSION['photo']] :
+                    $VK_BOT->userInfo($_SESSION['userId'], ["photo_200"]);
 				if (!isset($userinfo)) {
 					return echoResponse(new Response(true, "Не удалось получить ответ от VK, попробуйте позже.."));
 				}
@@ -125,6 +130,8 @@ if (isset($_SESSION['userId'])) {
 				$user->vkpic = $avatar;
 				$user->prefix = trim(preg_replace("/(\/|\||\•|\×)/", '', $tag));
 				$user->accept = 1;
+                $user->registration = 0;
+                $user->regtime = 0;
 				$user->plusrep = 0;
 
 				if ($user->access == 0) {
@@ -156,6 +163,7 @@ if (isset($_SESSION['userId'])) {
 				addlog($server, $_SESSION['userId'], "<a href=\"user.php?id={$saveuser}\">{$name}</a> зарегистрировался, как администратор {$lvl} уровня");
 
 				if ($saveuser) {
+                    if (getenv('ZENO_SITE')) return echoResponse(new Response(false, "Регистрация завершена!"));
 					$kb = [
 						"buttons" => [
 							[

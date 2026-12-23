@@ -62,10 +62,10 @@ leaders.on('query-error', (error: any) => {
 });
 
 try {
-  await initLeaders();
+  if (!process.env.ZENO_LOCAL) await initLeaders();
 } catch (error) {
   logger.error('Критическая ошибка подключения к Arizona Leaders:', error);
-  process.exit(0);
+  throw Object.assign(new Error('Connection failed: leaders'), { service: 'leaders', cause: error });
 }
 
 export default leaders;

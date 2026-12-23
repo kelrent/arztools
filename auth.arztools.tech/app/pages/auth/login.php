@@ -6,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 unset($_SESSION['vk_data']);
 unset($_SESSION['discord_data']);
 
-$auth_redirect = 'https://auth.arztools.tech/login';
+$auth_redirect = 'http://auth.zeno.localhost:8082/login';
 
 if (isset($_GET['code']) && isset($_GET['state']) && str_starts_with($_GET['state'], 'vk-auth')) {
     $params = array(
@@ -138,7 +138,7 @@ if(isset($_GET['from'])) $_SESSION['from'] = $_GET['from'];
                 </div>
                 <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-10">
                     <div></div>
-                    <a href="https://arztools.tech/links/ds" class="link-primary"
+                    <a href="http://127.0.0.1:3000/links/ds" class="link-primary"
                         data-kt-translate="sign-in-forgot-password">Запросить сброс пароля</a>
                 </div>
                 <div class="d-flex flex-stack">

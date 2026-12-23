@@ -34,7 +34,7 @@ if (!$_FIND_ID) {
                     <div class="d-flex flex-wrap flex-sm-nowrap align-items-center">
                         <div class="me-7 mb-4">
                             <div class="symbol symbol-100px symbol-lg-160px symbol-fixed position-relative">
-                                <img src="https://api.arztools.tech/user_avatar?id=<?= $_USER_ID['id']; ?>" alt="User Avatar" />
+                                <img src="http://127.0.0.1:8083/img/auth/default_avatar.jpg?id=<?= $_USER_ID['id']; ?>" alt="User Avatar" />
                             </div>
                         </div>
                         <div class="flex-grow-1">

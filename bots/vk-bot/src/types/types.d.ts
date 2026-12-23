@@ -14,7 +14,7 @@ interface IUserdata {
   authUser: IAuthUser | null;
   /** Класс пользователя скрипта (игровой аккаунт) */
   toolsUser: IToolsUser | null;
-  /** Класс пользователя Arizona Admins */
+  /** Класс пользователя Zeno Tools */
   adminUser: IAdminUser | null;
   /** Класс пользователя VK */
   userInfoVK: UsersUserFull | null;

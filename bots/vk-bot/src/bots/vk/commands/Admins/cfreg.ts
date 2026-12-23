@@ -36,7 +36,7 @@ class CFRegCommand extends BaseCommand {
     const [conf, serverName] = await Promise.all([conferenceService.getConference(cfreg_chat_id), serversService.getServerName(parseInt(server))]);
 
     if (conf) {
-      await SendVK.warn(ctx, 'Беседа уже зарегистрирована в Arizona Admins');
+      await SendVK.warn(ctx, 'Беседа уже зарегистрирована в Zeno Tools');
       return;
     }
 

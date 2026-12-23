@@ -55,7 +55,7 @@ class JoinsModule extends BaseModule {
 
             if (do_kick) {
                 const projectName = context.peerId === VK_CHAT_PARLAMENT ? 'Arizona Role Play' : 'Rodina Role Play';
-                const message = `В данной беседе могут находится только действующие администраторы ${projectName}, использующие Arizona Tools`;
+                const message = `В данной беседе могут находится только действующие администраторы ${projectName}, использующие Zeno Tools`;
                 SendVK.warn(context, message);
 
                 const chat_id = context.peerId - 2_000_000_000;

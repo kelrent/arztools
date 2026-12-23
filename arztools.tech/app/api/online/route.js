@@ -5,7 +5,7 @@ let lastFetchTime = 0;
 const CACHE_DURATION = 5 * 60 * 1000;
 
 async function fetchOnlineFromAPI() {
-  const response = await axios.get("https://api.arztools.tech/statistics", {
+  const response = await axios.get("http://127.0.0.1:8083/statistics", {
     headers: {
       "User-Agent": "Arztools-Website/1.0"
     },

@@ -489,11 +489,11 @@ function getAgeBadge(object $userinfo): array {
 
     $badge = [ 
         'id' => -1,
-        'name' => "Пользователь Arizona Tools",
+        'name' => "Пользователь Zeno Tools",
         'icon' => $badgeInfo['icon'],
         'rarity' => 4,
         'color' => $badgeInfo['color'],
-        'hint' => "Вы уже {$daysCountStr} c Arizona Tools!",
+        'hint' => "Вы уже {$daysCountStr} c Zeno Tools!",
         'count' => $userinfo->id
     ];
 
@@ -540,7 +540,7 @@ function getDayStreakBadge(object $userinfo): array {
         'rarity' => 4,
         'color' => ctype_xdigit($streakColor) ? hexdec($streakColor) : $streakColor,
         'hint' => implode("\n", [ 
-            "Вы уже {{$streakColor}}{$dayStreakStr}{AAAAAA} подряд вы играете с Arizona Tools!",
+            "Вы уже {{$streakColor}}{$dayStreakStr}{AAAAAA} подряд вы играете с Zeno Tools!",
             " ",
             "Заходите в игру каждый день, чтобы улучшать свой огонёк",
             "Если пропустите хотя-бы один день - прогресс сбросится",
@@ -754,7 +754,7 @@ function checkUserinfo(?object $userinfo, bool $check_ip = true, bool $strict_mo
                 "reason" => $userinfo->ban_reason,
                 "until" => $userinfo->ban_until
             ], JSON_DEFAULT_FLAGS, $strict_mode ? 403 : 200);
-        } elseif (!$userinfo->login || !$userinfo->ds_id || !$userinfo->vk_id) {
+        } elseif (!$userinfo->login || (!getenv("ZENO_SITE") && !$userinfo->ds_id) || !$userinfo->vk_id) {
             sendResponse(false, 666, "Закончите регистрацию на сайте https://auth.arztools.tech/", [], JSON_DEFAULT_FLAGS, $strict_mode ? 401 : 200);
         } elseif ($check_ip) {
             $curr_ip = getCurrentUserIP();
@@ -776,7 +776,7 @@ function checkUserinfo(?object $userinfo, bool $check_ip = true, bool $strict_mo
 
 function checkAdmininfo(?object $admininfo, int $need_access = 0): void {
     if (!is_object($admininfo)) {
-        sendResponse(false, 666, "Вы не зарегистрированы на Arizona Admins", [], JSON_DEFAULT_FLAGS, 401);
+        sendResponse(false, 666, "Вы не зарегистрированы на Zeno Tools", [], JSON_DEFAULT_FLAGS, 401);
     } else {
         if ($admininfo->access < $need_access || $admininfo->accept === 0) {
             sendResponse(false, 666, "Доступ запрещён", [], JSON_DEFAULT_FLAGS, 403);

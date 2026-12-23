@@ -28,7 +28,7 @@ class WellcomeModule extends BaseModule {
 
         if (joinedMember === MAIN_GROUP_ID) {
             const alert = [
-                `👋 Здравствуйте! Я официальный бот проекта @arztools (Arizona Tools)`,
+                `👋 Здравствуйте! Я официальный бот проекта @arztools (Zeno Tools)`,
                 ``,
                 `Рекомендую сделать меня администратором беседы, а так же добавить @id${USER_BOT_ID} (дополнительного бота) командой /addroot либо вручную, чтобы открыть доступ к моему полному функционалу`,
                 ``,

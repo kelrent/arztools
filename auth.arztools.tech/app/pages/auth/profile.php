@@ -15,7 +15,7 @@ if (!$_FIND_ID) {
 }
 
 // Кешируем аватарку из VK, если привязан VK ID
-if (!empty($_FIND_ID['vk_id'])) {
+if (!getenv('ZENO_SITE') && !empty($_FIND_ID['vk_id'])) {
     $vk_avatar_url = getVKAvatarURL((int)$_FIND_ID['vk_id']);
     if ($vk_avatar_url) {
         cacheUserAvatar($vk_avatar_url, (int)$_FIND_ID['id']);
@@ -58,7 +58,7 @@ if (isset($_SESSION['from'])) {
                     <div class="d-flex flex-column flex-sm-row align-items-center text-center text-sm-start gap-4"
                         style="min-height: 70px;">
                         <div class="flex-shrink-0" style="width:100px; height:100px;">
-                            <img src="https://api.arztools.tech/user_avatar?id=<?= $ID; ?>" alt="User Avatar"
+                            <img src="http://127.0.0.1:8083/img/auth/default_avatar.jpg?id=<?= $ID; ?>" alt="User Avatar"
                                 class="rounded-circle w-100 h-100 object-fit-cover">
                         </div>
                         <div class="flex-grow-1 d-flex flex-column justify-content-center">

@@ -25,6 +25,14 @@ import * as middlewares from '~/bots/vk/middlewares';
 // Services
 import conferenceService from '~/services/conference.service';
 
+const local = process.env.ZENO_LOCAL === '1';
+// These modules require external logs, a mailbox or other messengers.
+const externalCommands = new Set([
+  'tg.ts', 'maketester.ts', 'checkonlines.ts', 'getip.ts', 'iplog.ts', 'logsdump.ts',
+  'initgmail.ts', 'techsheets.ts', 'techemail.ts', 'kicktech.ts', 'findcode.ts'
+]);
+const externalButtons = new Set(['getip.ts', 'requestaccept.ts', 'getOnline.ts', 'giveaccept.ts']);
+
 class VKClient {
   private initialized: boolean = false;
 
@@ -51,7 +59,7 @@ class VKClient {
   private cronsInitialized: boolean = false;
 
   public client: VK = new VK({ token: VK_GROUP_TOKEN });
-  public userBot: VK = new VK({ token: VK_USERBOT_TOKEN });
+  public userBot: VK = local ? this.client : new VK({ token: VK_USERBOT_TOKEN });
 
   public questionManager = new QuestionManager();
   public cachedLogsUsers = new Set<number>();
@@ -82,7 +90,7 @@ class VKClient {
   }
 
   public isDeveloper(id: number) {
-    if (process.env.NODE_ENV === 'development') {
+    if (!local && process.env.NODE_ENV === 'development') {
       return true;
     }
 
@@ -104,9 +112,12 @@ class VKClient {
     for (const category of categoriesList) {
       const commandsList = readdirSync(path.join(commandsDir, category)).filter((file) => file.endsWith('.ts'));
       for (const item of commandsList) {
+        if (local && externalCommands.has(item)) continue;
         try {
           const modulePath = path.join(baseDir, category, item).replace(/\\/g, '/');
-          const commandModule: { default?: BaseCommand } = await import(modulePath);
+          const commandModule: { default?: BaseCommand } = local && category === 'Admins' && ['check.ts','online.ts','week.ts'].includes(item)
+            ? { default: new (await import('../localOnline')).default(item.slice(0, -3)) }
+            : await import(modulePath);
           if (!commandModule.default) {
             throw new Error("Модуль не содержит default-экспорта");
           }
@@ -226,9 +237,12 @@ class VKClient {
     for (const category of categoriesList) {
       const commandsList = readdirSync(path.join(commandsDir, category)).filter((file) => file.endsWith('.ts'));
       for (const item of commandsList) {
+        if (local && externalCommands.has(item)) continue;
         try {
           const modulePath = (path.join(baseDir, category, item) + `?t=${Date.now()}`).replace(/\\/g, '/');
-          const commandModule: { default?: BaseCommand } = await import(modulePath);
+          const commandModule: { default?: BaseCommand } = local && category === 'Admins' && ['check.ts','online.ts','week.ts'].includes(item)
+            ? { default: new (await import('../localOnline')).default(item.slice(0, -3)) }
+            : await import(modulePath);
           if (!commandModule.default) {
             continue;
           }
@@ -265,6 +279,7 @@ class VKClient {
     for (const category of categoriesList) {
       const buttonsList = readdirSync(path.join(buttonsDir, category)).filter((file) => file.endsWith('.ts'));
       for (const item of buttonsList) {
+        if (local && externalButtons.has(item)) continue;
         try {
           const modulePath = path.join(baseDir, category, item).replace(/\\/g, '/');
           const buttonModule: { default?: BaseButton } = await import(modulePath);
@@ -340,6 +355,7 @@ class VKClient {
     for (const category of categoriesList) {
       const buttonsList = readdirSync(path.join(buttonsDir, category)).filter((file) => file.endsWith('.ts'));
       for (const item of buttonsList) {
+        if (local && externalButtons.has(item)) continue;
         try {
           const modulePath = (path.join(baseDir, category, item) + `?t=${Date.now()}`).replace(/\\/g, '/');
           const buttonModule: { default?: BaseButton } = await import(modulePath);
@@ -376,6 +392,7 @@ class VKClient {
 
     const modulesList = readdirSync(modulesDir).filter((file) => file.endsWith('.ts'));
     for (const item of modulesList) {
+      if (local && !['commands.module.ts', 'buttons.module.ts'].includes(item)) continue;
       try {
         const modulePath = path.join(baseDir, item).replace(/\\/g, '/');
         const moduleModule: { default?: BaseModule } = await import(modulePath);
@@ -509,7 +526,7 @@ class VKClient {
       .use(middlewares.getTechUser)
       .use(middlewares.getToolsUser)
       .use(middlewares.getAdminsUser)
-      .use(middlewares.getLeadersUser)
+      .use(local ? async (_ctx, next) => next() : middlewares.getLeadersUser)
       .use(middlewaresCommand.filterDeveloperCommand)
       .use(middlewaresCommand.filterAccessCommand)
       .use(middlewaresCommand.filterInSettingsCommand)
@@ -525,7 +542,7 @@ class VKClient {
       .use(middlewares.getToolsUser)
       .use(middlewares.getTechUser)
       .use(middlewares.getAdminsUser)
-      .use(middlewares.getLeadersUser)
+      .use(local ? async (_ctx, next) => next() : middlewares.getLeadersUser)
       .use(middlewaresButton.filterDeveloperButton)
       .use(middlewaresButton.filterAccessButton)
       .use(middlewaresButton.filterInSettingsButton)
@@ -542,7 +559,7 @@ class VKClient {
       .use(middlewares.getTechUser)
       .use(middlewares.getToolsUser)
       .use(middlewares.getAdminsUser)
-      .use(middlewares.getLeadersUser)
+      .use(local ? async (_ctx, next) => next() : middlewares.getLeadersUser)
       .use(middlewaresCallback.filterDeveloperCallback)
       .use(middlewaresCallback.filterAccessCallback)
       .use(middlewaresCallback.filterInSettingsCallback)
@@ -588,6 +605,13 @@ class VKClient {
     await this.loadCommands();
     await this.loadButtons();
     await this.loadModules();
+    if (local) {
+      await EventRegistry.initEventsVK(this.client);
+      await this.client.updates.start();
+      this.initialized = true;
+      logger.success('Zeno Tools VK готов');
+      return;
+    }
     await this.loadCrons();
 
     this.userBot.updates.on('message_new', async (ctx) => {
@@ -638,7 +662,7 @@ class VKClient {
     this.initialized = true;
     logger.success('Бот VK готов к работе!');
 
-    if (process.env.NODE_ENV === 'development') {
+    if (!local && process.env.NODE_ENV === 'development') {
       this.client.api.messages.send({
         peer_id: VK_CHAT_LOGS,
         random_id: getRandomId(),
@@ -662,7 +686,7 @@ class VKClient {
 
     await Promise.allSettled([
       this.client.updates.stop(),
-      this.userBot.updates.stop()
+      ...(!local ? [this.userBot.updates.stop()] : [])
     ]);
 
     this.initialized = false;

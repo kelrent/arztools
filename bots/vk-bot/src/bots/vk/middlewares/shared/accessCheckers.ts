@@ -58,7 +58,7 @@ export async function checkTypeAccess(ctx: MessageContext | MessageEventContext,
       if (peerId === VK_CHAT_USERS && !vk.isDeveloper(ctx.senderId)) {
         return {
           success: false,
-          message: 'Использование команд Arizona Admins в данной конференции запрещено'
+          message: 'Использование команд Zeno Tools в данной конференции запрещено'
         };
       }
 
@@ -76,7 +76,7 @@ export async function checkTypeAccess(ctx: MessageContext | MessageEventContext,
       if (!toolsUser) {
         return {
           success: false,
-          message: 'Вы не пользователь Arizona Tools!'
+          message: 'Вы не пользователь Zeno Tools!'
         };
       }
 

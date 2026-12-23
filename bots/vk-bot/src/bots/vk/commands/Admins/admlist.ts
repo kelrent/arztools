@@ -29,7 +29,7 @@ class AdmListCommand extends BaseCommand {
 
   protected async cmd(ctx: MessageContext): Promise<void> {
     if (!ctx.userdata.adminUser) {
-      await SendVK.danger(ctx, 'Вы не зарегистрированы в Arizona Admins');
+      await SendVK.danger(ctx, 'Вы не зарегистрированы в Zeno Tools');
       return;
     }
 

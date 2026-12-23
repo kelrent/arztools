@@ -1,15 +1,12 @@
-export async function GET(request) {
-  const { searchParams } = new URL(request.url);
-  const targetUrl = new URL("https://api.arztools.tech/download");
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-  for (const [key, value] of searchParams.entries()) {
-    targetUrl.searchParams.append(key, value);
-  }
-
-  return new Response(null, {
-    status: 302,
+export async function GET() {
+  const script = await readFile(path.resolve(process.cwd(), "../moonloader/ZenoTools.lua"));
+  return new Response(script, {
     headers: {
-      Location: targetUrl.toString()
+      "Content-Type": "application/octet-stream",
+      "Content-Disposition": 'attachment; filename="ZenoTools.lua"'
     }
   });
 }

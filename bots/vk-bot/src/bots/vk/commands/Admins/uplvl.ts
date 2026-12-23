@@ -35,7 +35,7 @@ class UpLVLCommand extends BaseCommand {
 
   protected async cmd(ctx: MessageContext, args: string[]): Promise<void> {
     if (!ctx.userdata.adminUser) {
-      await SendVK.danger(ctx, 'Вы не зарегистрированы в Arizona Admins');
+      await SendVK.danger(ctx, 'Вы не зарегистрированы в Zeno Tools');
       return;
     }
 
@@ -64,7 +64,7 @@ class UpLVLCommand extends BaseCommand {
 
     const admin = await adminsService.getFindAdmin(user, Number(ctx.userdata.adminUser?.server));
     if (!admin) {
-      await SendVK.danger(ctx, `Пользователь ${!isNaN(Number(user)) ? `${(await getFullNameById(Number(user))).name}` : user} не зарегистрирован в Arizona Admins`);
+      await SendVK.danger(ctx, `Пользователь ${!isNaN(Number(user)) ? `${(await getFullNameById(Number(user))).name}` : user} не зарегистрирован в Zeno Tools`);
       return;
     }
 

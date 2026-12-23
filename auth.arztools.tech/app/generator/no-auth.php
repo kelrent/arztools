@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <base href="../../../" />
-    <title><?php echo SITE_NAME_RUS; ?> | Arizona Tools</title>
+    <title><?php echo SITE_NAME_RUS; ?> | Zeno Tools</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="https://preview.keenthemes.com/metronic8" />

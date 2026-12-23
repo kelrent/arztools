@@ -7,6 +7,7 @@ class GitInfo {
             if (is_dir($current_dir . '/.git')) {
                 return $current_dir . '/.git';
             }
+            if ($current_dir === dirname($current_dir)) break;
             $current_dir = dirname($current_dir);
         }
         return '';

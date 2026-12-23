@@ -41,7 +41,7 @@ class RecoveryCommand extends BaseCommand {
     const pingMember = await pingUser(memberId);
     const adminMember = await adminsService.getAdminByVkId(memberId);
     if (!adminMember) {
-      await SendVK.danger(ctx, `Пользователь ${pingMember} не зарегистрирован в Arizona Admins`);
+      await SendVK.danger(ctx, `Пользователь ${pingMember} не зарегистрирован в Zeno Tools`);
       return;
     }
 

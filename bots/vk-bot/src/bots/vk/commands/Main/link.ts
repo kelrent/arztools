@@ -23,11 +23,15 @@ class LinkCommand extends BaseCommand {
   }
 
   protected async cmd(ctx: MessageContext): Promise<void> {
-    const links = ['📢 Полезные ссылки Arizona Tools:'];
+    if (process.env.ZENO_LOCAL) {
+      await ctx.reply('Zeno Tools · Arizona Swag');
+      return;
+    }
+    const links = ['📢 Полезные ссылки Zeno Tools:'];
     links.push('');
 
     links.push(`🤍 Официальный сайт: ${LINKS.website}`);
-    links.push(`💚 Авторизация в Arizona Tools: ${LINKS.authTechTools}`);
+    links.push(`💚 Авторизация в Zeno Tools: ${LINKS.authTechTools}`);
     links.push(`💛 Админская система: ${LINKS.authTechAdmin}`);
     links.push(`🩵 Лидерская система: ${LINKS.authTechLeader}`);
     links.push(`💜 Discord-Сервер: ${LINKS.discordServer}`);

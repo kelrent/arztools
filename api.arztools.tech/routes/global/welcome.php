@@ -1,7 +1,7 @@
 <?php
 include_once ROOT_DIR . "/util/GitInfo.php";
 
-$message = "Welcome to the Arizona Tools API!";
+$message = "Welcome to the Zeno Tools API!";
 $flags = JSON_DEFAULT_FLAGS | JSON_PRETTY_PRINT;
 
 $data = [

@@ -28,7 +28,7 @@ function pullUserOnline($userinfo, $onlines)
 		if ($row->nick == $userinfo->nick) {
 			$data = json_decode($row->data, true);
 
-			$result["last_update"] = date('d.m.Y в H:m', strtotime($row->created_at));
+			$result["last_update"] = date('d.m.Y в H:i', strtotime($row->created_at));
 			$result["online"] += $data["online"];
 			$result["reports"] += $data["report"];
 			$result["warns"] += $data["warn"];

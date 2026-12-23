@@ -19,7 +19,7 @@ include_once 'config.php';
 							<div class="card-body p-3 p-md-4">
 								<div class="text-center mb-3">
 									<img src="assets/images/logo.svg" width="72" height="72" alt="Logo" class="mb-2">
-									<h4 class="text-white my-2">ARIZONA ADMINS</h4>
+									<h4 class="text-white my-2">Zeno Tools</h4>
 									<p class="text-secondary mb-1">Форма будущего администратора</p>
 								</div>
 								<hr>

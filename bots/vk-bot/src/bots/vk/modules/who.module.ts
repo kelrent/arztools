@@ -48,7 +48,7 @@ class WhoModule extends BaseModule {
             }
         }
 
-        return SendVK.warn(context, 'Не пользователь Arizona Tools');
+        return SendVK.warn(context, 'Не пользователь Zeno Tools');
     }
 
     override async cmd() {

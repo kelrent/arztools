@@ -12,10 +12,10 @@
                 <span class="path2"></span>
             </i>
 
-            <h1 class="fw-bold mb-4 w-100 text-center">Авторизация в Arizona Tools</h1>
+            <h1 class="fw-bold mb-4 w-100 text-center">Авторизация в Zeno Tools</h1>
 
             <p class="text-center mb-5 text-break px-2 px-md-5">
-                Используйте данный ключ для авторизации в скрипте Arizona Tools.<br />
+                Используйте данный ключ для авторизации в скрипте Zeno Tools.<br />
                 Никому <strong class="text-primary fw-bold">не передавайте и не показывайте данный ключ</strong>, но
                 помните, что его можно обновить.<br />
                 При обновлении ключа все активные сессии ваших игровых аккаунтов будут завершены.

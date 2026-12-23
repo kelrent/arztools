@@ -141,7 +141,7 @@ class AdminListService
                             <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\" aria-label=\"Close\"></button>
                         </div>
                         <p class='mb-0'>Введите ссылку на жалобу, которую небходимо передать администратору <b>{$admin->nick}</b></p>
-                        <p>Пользователь должен разрешить отправку сообщений от паблика <a href=\"https://vk.ru/arztools\">Arizona Tools</a></p>
+                        <p>Пользователь должен разрешить отправку сообщений от паблика <a href=\"https://vk.ru/arztools\">Zeno Tools</a></p>
                         <input type=\"text\" class=\"form-control mb-3\" id=\"sendForum{$admin->id}\" placeholder=\"https://forum.arizona-rp.com/threads/5555555/\">
                         <label for=\"commentForum{$admin->id}\" class=\"form-label\">Комментарий (необязательно)</label>
                         <textarea class=\"form-control\" id=\"commentForum{$admin->id}\" rows=\"3\" placeholder=\"Дополнительная информация к жалобе...\"></textarea>

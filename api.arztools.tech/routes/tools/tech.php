@@ -77,7 +77,7 @@ $tMessage = [
 	"📨 Новое обращение №{$tech_id}:",
 	"",
 	"🙎‍♂ Отправитель: @id{$userinfo->vk_id} ({$nick}) [{$level} LVL]",
-	"💻 Отправлено с помощью @arztools (Arizona Tools)",
+	"💻 Отправлено с помощью @arztools (Zeno Tools)",
 	"⏳ Время отправления: " . date("d.m.Y H:i:s", time()) . " (MSK)",
 	"",
 	"✉ Сообщение:",

@@ -7,7 +7,7 @@ import getUserOnline from '~/helpers/getUserOnline';
 import getRussianDayOfWeek from '~/helpers/getRussianDayOfWeek';
 import parseDate from '~/helpers/parseDate';
 import plural from '~/helpers/plural';
-import ArizonaVApi from '~/structures/ArizonaVApi';
+
 import { ProgressCallback } from '~/logs-parser';
 import { dateToHuman, secondsToTime } from '~/helpers/dateFormatHelper';
 import generateHashFromString from '~/helpers/generateHashFromString';
@@ -137,6 +137,8 @@ export class PlayerOnlineBuilder {
   private async getOnlineData(nickname: string, server: number, firstDate: Date, lastDate: Date, progressCallback?: ProgressCallback, abortKey?: string) {
     try {
       if (server >= 2000) {
+        if (process.env.ZENO_LOCAL) throw new Error('Доступен только Arizona Swag');
+        const { default: ArizonaVApi } = await import('~/structures/ArizonaVApi');
         const infoOnline = await ArizonaVApi.getOnlineAdmins(nickname, server, firstDate, lastDate);
         return { success: true, data: infoOnline };
       } else {

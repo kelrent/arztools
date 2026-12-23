@@ -2,7 +2,13 @@
 // Как это, блядь, вообще работает?
 date_default_timezone_set('Europe/Moscow');
 session_start();
-const SALT = 'tc9rFx2QyYpI4nhpiyrdzTr2QK';
+$authSalt = getenv('AUTH_SALT');
+if ($authSalt === false || $authSalt === '') {
+    http_response_code(500);
+    exit('AUTH_SALT is required');
+}
+define('SALT', $authSalt);
+unset($authSalt);
 const TECH_WORK = false;
 const TEST_SITE = false;
 $_HTML = '';
@@ -23,7 +29,7 @@ $_USER_ID = false;
 $DB = null;
 $_SITE_BD = null;
 $_SERVER_SETTINGS = null;
-require_once __DIR__ . '/app/config/env.php';
+require_once (getenv('ZENO_SITE') ? __DIR__.'/../local/auth-env.php' : __DIR__.'/app/config/env.php');
 require_once __DIR__ . '/app/config/auth.config.php';
 
 // Загрузка конфигурации для конкретного сайта
@@ -34,7 +40,7 @@ if(file_exists(__DIR__.'/app/config/'.ARZ_SITE_NAME.'.config.php')) {
 }
 
 try {
-    $DB = new PDO('mysql:host=localhost;dbname=arizona_auth', DB_USER, DB_PASS);
+    $DB = new PDO('mysql:host=127.0.0.1;dbname=arizona_auth;charset=utf8mb4', DB_USER, DB_PASS);
 } catch (PDOException $e) {
     arz_post_exit('Ошибка #13 на стороне сайта, сообщите разрабочтикам!');
 }
@@ -137,7 +143,7 @@ if (!isset($_COOKIE["jwt"])) {
             }
         }
         $_IS_STAFF = $_USER['is_staff'];
-        $_USER_ID['updated'] = date("Y-m-d H:m:i");
+        $_USER_ID['updated'] = date("Y-m-d H:i:i");
 
         if(ARZ_SITE_NAME != 'auth') {
             $_ACCESS = $_USER['access'];
@@ -157,13 +163,13 @@ if (!isset($_COOKIE["jwt"])) {
             ]);
         }
         if (!in_array($_SERVER['REQUEST_URI'], [ '/edit-password', '/api/edit-password', '/connect-form', '/api/connect-form' ])) {
-            if (!in_array($_GET['state'], [ 'vk-connect', 'discord-connect' ])) {
+            if (!in_array($_GET['state'] ?? '', [ 'vk-connect', 'discord-connect' ])) {
                 if (!isset($_USER_ID['password'], $_USER_ID['login'])) {
                     if (ARZ_REQUEST_METHOD === 'POST') arz_post_exit('На вашем аккаунте не установлен логин/пароль');
                     else if (ARZ_REQUEST_METHOD === 'GET') {
                         arz_redirect('/edit-password', true);
                     }
-                } elseif (!isset($_USER_ID['vk_id'], $_USER_ID['ds_id'])) {
+                } elseif (!isset($_USER_ID['vk_id']) || (!getenv('ZENO_SITE') && !isset($_USER_ID['ds_id']))) {
                     if (ARZ_REQUEST_METHOD === 'POST') arz_post_exit('К вашему аккаунту не привязаны соц. сети');
                     else if (ARZ_REQUEST_METHOD === 'GET') {
                         arz_redirect('/connect-form', true);

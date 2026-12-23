@@ -53,7 +53,7 @@ foreach ($_SITE['menu'] as $name_menu => $array_menu) {
 <html lang="ru">
 <head>
     <base href="../../../" />
-    <title><?php echo SITE_NAME_RUS; ?> | Arizona Tools</title>
+    <title><?php echo SITE_NAME_RUS; ?> | Zeno Tools</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="shortcut icon" href="/assets/media/logos/favicon.ico" />
@@ -172,29 +172,22 @@ foreach ($_SITE['menu'] as $name_menu => $array_menu) {
                                             <div class="mh-450px me-n5 pe-5">
                                                 <div class="row g-2">
                                                     <div class="col-4">
-                                                        <a href="https://arztools.tech/"
+                                                        <a href="http://127.0.0.1:3000/"
                                                             class="d-flex flex-column flex-center text-center text-gray-800 text-hover-primary bg-hover-light rounded py-4 px-3 mb-3">
                                                             <img src="/assets/media/logos/arz_tools_logo.svg"
                                                                 class="w-25px h-25px mb-2" alt="" />
-                                                            <span class="fw-semibold">Arizona Tools</span>
+                                                            <span class="fw-semibold">Zeno Tools</span>
                                                         </a>
                                                     </div>
                                                     <div class="col-4">
-                                                        <a href="https://admin.arztools.tech/"
+                                                        <a href="http://admin.zeno.localhost:8081/"
                                                             class="d-flex flex-column flex-center text-center text-gray-800 text-hover-primary bg-hover-light rounded py-4 px-3 mb-3">
                                                             <img src="/assets/media/logos/arz_tools_logo.svg"
                                                                 class="w-25px h-25px mb-2" alt="" />
-                                                            <span class="fw-semibold">Arizona Admins</span>
+                                                            <span class="fw-semibold">Zeno Tools</span>
                                                         </a>
                                                     </div>
-                                                    <div class="col-4">
-                                                        <a href="https://lead.arztools.tech/"
-                                                            class="d-flex flex-column flex-center text-center text-gray-800 text-hover-primary bg-hover-light rounded py-4 px-3 mb-3">
-                                                            <img src="/assets/media/logos/arz_tools_logo.svg"
-                                                                class="w-25px h-25px mb-2" alt="" />
-                                                            <span class="fw-semibold">Arizona Leaders</span>
-                                                        </a>
-                                                    </div>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -206,13 +199,13 @@ foreach ($_SITE['menu'] as $name_menu => $array_menu) {
                                     data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
                                     data-kt-menu-attach="parent"
                                     data-kt-menu-placement="bottom-end">
-                                    <img src="https://api.arztools.tech/user_avatar?id=<?php echo $_USER_ID['id']; ?>" class="rounded-3" alt="user" />
+                                    <img src="http://127.0.0.1:8083/img/auth/default_avatar.jpg?id=<?php echo $_USER_ID['id']; ?>" class="rounded-3" alt="user" />
                                 </div>
                                 <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px" data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <div class="menu-content d-flex align-items-center px-3">
                                             <div class="symbol symbol-50px me-5">
-                                                <img alt="Logo" src="https://api.arztools.tech/user_avatar?id=<?php echo $_USER_ID['id']; ?>" />
+                                                <img alt="Logo" src="http://127.0.0.1:8083/img/auth/default_avatar.jpg?id=<?php echo $_USER_ID['id']; ?>" />
                                             </div>
                                             <div class="d-flex flex-column">
                                                 <div class="fw-bold d-flex align-items-center fs-5"><?php echo $_USER_ID['login']; ?></div>
@@ -368,8 +361,8 @@ foreach ($_SITE['menu'] as $name_menu => $array_menu) {
                                 <span class="text-muted fw-semibold me-1">
                                     <?= date('Y') ?> &copy;
                                 </span>
-                                <a href="https://arztools.tech/" target="_blank" class="text-gray-800 text-hover-primary">
-                                    Arizona Tools
+                                <a href="http://127.0.0.1:3000/" target="_blank" class="text-gray-800 text-hover-primary">
+                                    Zeno Tools
                                 </a>
                             </div>
                         </div>

@@ -27,7 +27,7 @@ class CloseTechButton extends BaseButton {
     const conference = await conferenceService.getConference(ctx.peerId - 2_000_000_000);
     const id: number = ctx.messagePayload['id'];
     if (!conference) {
-      await SendVK.warn(ctx, 'Беседа не зарегистрирована в Arizona Admins');
+      await SendVK.warn(ctx, 'Беседа не зарегистрирована в Zeno Tools');
       return;
     }
 

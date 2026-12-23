@@ -34,7 +34,7 @@ class UserCFCommand extends BaseCommand {
 
   protected async cmd(ctx: MessageContext, args: string[]): Promise<void> {
     if (!ctx.userdata.adminUser) {
-      await SendVK.danger(ctx, 'Вы не зарегистрированы в Arizona Admins');
+      await SendVK.danger(ctx, 'Вы не зарегистрированы в Zeno Tools');
       return;
     }
 
@@ -51,7 +51,7 @@ class UserCFCommand extends BaseCommand {
 
     const admin = await adminsService.getAdminByVkId(memberId);
     if (!admin) {
-      ctx.send(`👤 ${await pingUser(memberId)} не является пользователем Arizona Admins`);
+      ctx.send(`👤 ${await pingUser(memberId)} не является пользователем Zeno Tools`);
       return;
     }
 

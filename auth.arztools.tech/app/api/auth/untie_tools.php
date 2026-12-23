@@ -6,7 +6,7 @@ $stmt->execute([$_POST['id']]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$user) {
-    arz_post_exit('Пользователь с ID ' . $_POST['id'] . ' не найден в БД Arizona Tools');
+    arz_post_exit('Пользователь с ID ' . $_POST['id'] . ' не найден в БД Zeno Tools');
 }
 
 if ($user['auth_id'] != $_USER_ID['id']) {

@@ -11,25 +11,11 @@ export default function ProjectsSection({
 }) {
   const projects = [
     {
-      name: "Arizona Online",
+      name: "Arizona Swag",
       logo: "/projects/arizona-rp.svg",
       online: onlineDetailed.arizona,
       key: "arizona",
       background: "/backgrounds/arizona_rp.jpg"
-    },
-    {
-      name: "Rodina Online",
-      logo: "/projects/rodina-rp.svg",
-      online: onlineDetailed.rodina,
-      key: "rodina",
-      background: "/backgrounds/rodina_rp.jpg"
-    },
-    {
-      name: "Arizona V",
-      logo: "/projects/arizona-v.svg",
-      online: onlineDetailed.five,
-      key: "five",
-      background: "/backgrounds/arizona_v.webp"
     }
   ];
 

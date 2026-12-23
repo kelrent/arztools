@@ -11,7 +11,7 @@ try {
   logger.success('Подключение к Redis выполнено!');
 } catch (error) {
   logger.error('Не удалось подключиться к Redis:', error);
-  process.exit(0);
+  throw Object.assign(new Error('Connection failed: redis'), { service: 'redis', cause: error });
 }
 
 const redisLogPath = path.join(import.meta.dirname, '..', '..', '..', 'debug', 'redis', 'redis.log');

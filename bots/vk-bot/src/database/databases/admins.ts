@@ -46,26 +46,26 @@ const initAdmins = async () => {
     await admins.raw('SET SESSION character_set_client = utf8mb4');
     await admins.raw('SET SESSION character_set_connection = utf8mb4');
     await admins.raw('SET SESSION character_set_results = utf8mb4');
-    logger.success('База данных Arizona Admins подключена!');
+    logger.success('База данных Zeno Tools подключена!');
   } catch (error) {
-    logger.error('Не удалось подключиться к базе данных Arizona Admins:', error);
+    logger.error('Не удалось подключиться к базе данных Zeno Tools:', error);
     throw error;
   }
 };
 
 admins.on('query-error', (error: any) => {
   if (error.code === 'PROTOCOL_PACKETS_OUT_OF_ORDER' || error.code === 'ECONNRESET' || error.code === 'PROTOCOL_CONNECTION_LOST') {
-    logger.warn('Ошибка соединения с Arizona Admins:', error.message);
+    logger.warn('Ошибка соединения с Zeno Tools:', error.message);
   } else {
-    logger.error('Ошибка запроса к Arizona Admins:', error);
+    logger.error('Ошибка запроса к Zeno Tools:', error);
   }
 });
 
 try {
   await initAdmins();
 } catch (error) {
-  logger.error('Критическая ошибка подключения к Arizona Admins:', error);
-  process.exit(0);
+  logger.error('Критическая ошибка подключения к Zeno Tools:', error);
+  throw Object.assign(new Error('Connection failed: admins'), { service: 'admins', cause: error });
 }
 
 export default admins;

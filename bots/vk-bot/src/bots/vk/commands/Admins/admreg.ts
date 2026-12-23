@@ -73,6 +73,10 @@ class AdmRegCommand extends BaseCommand {
     const server = args[ctx.hasReplyMessage ? 0 : 1] ?? ctx.userdata.adminUser.server;
     const access = args[ctx.hasReplyMessage ? 1 : 2] ?? 1;
 
+    if (process.env.ZENO_LOCAL && (+server !== 1 || +access < 1 || +access > 7)) {
+      await SendVK.warn(ctx, 'Arizona Swag — сервер 1, доступ 1–7');
+      return;
+    }
     if (!server || isNaN(+server) || !Number.isInteger(+server)) {
       await SendVK.danger(ctx, 'Не указан ID сервера или он не является числом');
       return;
@@ -112,7 +116,7 @@ class AdmRegCommand extends BaseCommand {
 Сервер: №${server}
 Уровень доступа: №${access}
 
-🖥️ Ссылка: https://admin.arztools.tech/
+🖥️ Ссылка: http://admin.zeno.localhost:8081/
 👀 Регистрация доступна до ${dateToHuman(new Date(Date.now() + 24 * 60 * 60 * 1000))} [24 часа]`);
     } else {
       if (admin.accept === 1) {
@@ -152,7 +156,7 @@ class AdmRegCommand extends BaseCommand {
 Сервер: №${server}
 Уровень доступа: №${access}
         
-🖥️ Ссылка: https://admin.arztools.tech/
+🖥️ Ссылка: http://admin.zeno.localhost:8081/
 👀 Регистрация доступна до ${dateToHuman(new Date(Date.now() + 24 * 60 * 60 * 1000))} [24 часа]`);
     }
   }

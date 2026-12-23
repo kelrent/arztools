@@ -6,6 +6,8 @@ export default async (link: string): Promise<number> => {
     return -1;
   }
 
+  if (/^[1-9]\d{0,9}$/.test(link)) return Number(link);
+
   const idPattern = /\[id(\d+)\|\@?([^\]]+)\]/i;
   const vkLinkPattern = /(?:https?:\/\/)?(?:www\.)?vk\.(?:com|ru)\/([\w\d_.-]+)/i;
 

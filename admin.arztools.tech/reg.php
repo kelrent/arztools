@@ -1,25 +1,10 @@
 <?php
 require_once 'config.php';
 
-$accesslogin = false;
-if ($_SESSION['userId']) {
-	$user = R::findone('users', 'vkid = ?', [$_SESSION['userId']]);
-	if ($user) {
-		if ($user->registration == 1) {
-			if ($user->accept == 0) {
-				$accesslogin = true;
-			} else {
-				redirectTo('index.php');
-			}
-		} else {
-			$accesslogin = false;
-		}
-	} else {
-		$accesslogin = false;
-	}
-} else {
-	redirectTo('login.php');
-}
+if (!isset($_SESSION['userId'])) redirectTo('login.php');
+$user = R::findone('users', 'vkid = ?', [$_SESSION['userId']]);
+if ($user && $user->accept) redirectTo('index.php');
+$accesslogin = $user && $user->registration == 1 && $user->regtime > time();
 ?>
 
 <!doctype html>
@@ -39,7 +24,7 @@ if ($_SESSION['userId']) {
 							<div class="card-body p-3 p-md-4">
 								<div class="text-center mb-3">
 									<img src="assets/images/logo.svg" width="72" height="72" alt="Logo" class="mb-2">
-									<h4 class="text-white my-2">ARIZONA ADMINS</h4>
+									<h4 class="text-white my-2">Zeno Tools</h4>
 									<p class="text-secondary mb-1">Регистрация администратора</p>
 								</div>
 								<hr>
@@ -137,8 +122,8 @@ if ($_SESSION['userId']) {
 											} ?>>
 									</div>
 									<div class="col-sm-4">
-										<label for="inputDiscord" class="form-label text-white">Discord</label>
-										<input type="text" class="form-control bg-dark text-white border-secondary" id="inputDiscord"
+										<label hidden for="inputDiscord" class="form-label text-white">Discord</label>
+										<input type="text" class="form-control bg-dark text-white border-secondary" id="inputDiscord" hidden value="-"
 											placeholder="mason" <?php if (!$accesslogin) {
 												echo "disabled";
 											} ?>>

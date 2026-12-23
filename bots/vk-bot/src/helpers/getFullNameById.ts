@@ -29,7 +29,7 @@ export default async (user_id: number, name_case: BaseNameCase = 'Nom'): Promise
   };
 
   try {
-    const user = await vk.client.api.users.get({ user_id, name_case });
+    const user = await vk.client.api.users.get({ user_ids: [user_id], name_case });
     const { first_name, last_name } = user[0];
 
     result.name = `${first_name} ${last_name}`;

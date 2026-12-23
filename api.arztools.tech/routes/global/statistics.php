@@ -21,8 +21,7 @@ SELECT
 FROM 
     arizona_auth.users
 WHERE
-    vk_id IS NOT NULL AND
-    ds_id IS NOT NULL
+    vk_id IS NOT NULL
 ";
 
 $data = [

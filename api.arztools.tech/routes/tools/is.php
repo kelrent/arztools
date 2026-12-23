@@ -23,11 +23,11 @@ if (is_object($gameinfo)) {
 	$platform = $gameinfo->on_mobile ? " Mobile" : "";
 	$time_diff = time() - strtotime($gameinfo->updated);
 	if ($time_diff < 120) {
-		$answer = "Пользователь {$nick} {80FF80}сейчас в сети{DEF} с Arizona Tools{$platform}";
+		$answer = "Пользователь {$nick} {80FF80}сейчас в сети{DEF} с Zeno Tools{$platform}";
 	} elseif ($time_diff < 604800) {
-		$answer = "Пользователь {$nick} {FFFF80}недавно был в сети{DEF} с Arizona Tools{$platform}";
+		$answer = "Пользователь {$nick} {FFFF80}недавно был в сети{DEF} с Zeno Tools{$platform}";
 	} else {
-		$answer = "Пользователь {$nick} {FFFF80}давно не был в сети{DEF} с Arizona Tools";
+		$answer = "Пользователь {$nick} {FFFF80}давно не был в сети{DEF} с Zeno Tools";
 	}
 
 	$color = null;
@@ -45,4 +45,4 @@ if (is_object($gameinfo)) {
 	]);
 }
 
-sendResponse(true, 0, "Игрок {$nick} {FF6060}не использует{DEF} Arizona Tools", [ "status" => false ]);
+sendResponse(true, 0, "Игрок {$nick} {FF6060}не использует{DEF} Zeno Tools", [ "status" => false ]);

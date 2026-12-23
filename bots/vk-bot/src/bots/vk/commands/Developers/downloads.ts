@@ -10,7 +10,7 @@ class DownloadsCommand extends BaseCommand {
     super({
       data: {
         name: 'downloads',
-        description: 'Статистика скачиваний Arizona Tools'
+        description: 'Статистика скачиваний Zeno Tools'
       },
       beforeExecute: [],
       settings: {
@@ -72,7 +72,7 @@ class DownloadsCommand extends BaseCommand {
     const formattedDate1 = dateToHuman(new Date(Math.min(date1, date2)));
     const formattedDate2 = dateToHuman(new Date(Math.max(date1, date2)));
 
-    const answer: string[] = ['📊 Статистика скачиваний Arizona Tools:'];
+    const answer: string[] = ['📊 Статистика скачиваний Zeno Tools:'];
     if (allTime) {
       answer.push('Период: за всё время');
     } else {

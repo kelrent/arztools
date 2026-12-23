@@ -1,6 +1,6 @@
 <?php
 $_CONFIG['auth']['database'] = array(
-    'host' => 'localhost',
+    'host' => '127.0.0.1',
     'base' => 'arizona_auth',
     'user' => DB_USER,
     'password' => DB_PASS
@@ -39,7 +39,7 @@ $_CONFIG['auth']['functions']['parseLog'] = function ($type = null, $data = null
 
     switch ($type) {
         case 'generate_key':
-            return 'Ключ привязки к <strong class="text-gray-500">Arizona Tools</strong> успешно изменен, привязанные аккаунты отвязаны';
+            return 'Ключ привязки к <strong class="text-gray-500">Zeno Tools</strong> успешно изменен, привязанные аккаунты отвязаны';
         case 'discord_connection':
             return 'Пользователь привязал сервис (discord) <strong class="text-gray-500">@' . $data['data']['new_tag'] . '</strong> к аккаунту';
         case 'vk_connection':
@@ -51,7 +51,7 @@ $_CONFIG['auth']['functions']['parseLog'] = function ($type = null, $data = null
                 return 'Пользователь установил новый логин <strong class="text-gray-500">' . $data['data']['new'] . '</strong> на аккаунт';
             return 'Пользователь изменил логин с <strong class="text-gray-500">' . $data['data']['old'] . '</strong> на <strong class="text-gray-500">' . $data['data']['new'] . '</strong>';
         case 'unlinked_tools':
-            return 'Пользователь отвязал Arizona Tools с аккаунта ' . ($data['data']['nick']) . 'на сервере №' . ($data['data']['game_server']);
+            return 'Пользователь отвязал Zeno Tools с аккаунта ' . ($data['data']['nick']) . 'на сервере №' . ($data['data']['game_server']);
         case 'untie_service':
             return 'Пользователь отвязал сервис (' . $data['data']['type'] . ') от аккаунта';
         case 'deactivate_account':
@@ -65,7 +65,7 @@ $_CONFIG['auth']['functions']['parseLog'] = function ($type = null, $data = null
 
 $_CONFIG['auth']['api']['methods'] = array(
     'get_code' => [
-        'ru' => 'Получение кода Arizona Tools',
+        'ru' => 'Получение кода Zeno Tools',
         'category' => 'dialog',
         'type' => 'none',
         'params' => [
@@ -79,7 +79,7 @@ $_CONFIG['auth']['api']['methods'] = array(
         'is_staff' => false
     ],
     'untie_tools' => [
-        'ru' => 'Отвязка аккаунта Arizona Tools',
+        'ru' => 'Отвязка аккаунта Zeno Tools',
         'category' => 'dialog',
         'type' => 'none',
         'params' => [
@@ -150,7 +150,7 @@ $_CONFIG['auth']['api']['methods'] = array(
         ]
     ],
     'code_update' => [
-        'ru' => 'Обновление кода Arizona Tools',
+        'ru' => 'Обновление кода Zeno Tools',
         'category' => 'dialog',
         'type' => 'none',
         'params' => [],

@@ -898,7 +898,7 @@ function getDisabledAttr($condition)
                 document.getElementById('infoVKUser').href = `https://vk.ru/id${info.vk}`;
                 document.getElementById('infoForumUser').href = `https://forum.${info.forum}`;
 
-                $('#siteTitle').html(`${info.nick} - Arizona Admins`);
+                $('#siteTitle').html(`${info.nick} - Zeno Tools`);
                 $('#infoNickNameUser').html(`${info.nick}`);
                 $('#infoPostUser').html(`${info.post}`);
                 $('#infoServerUser').html(info.servername);

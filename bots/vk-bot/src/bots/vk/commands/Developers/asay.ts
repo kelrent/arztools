@@ -28,7 +28,7 @@ class ASayCommand extends BaseCommand {
 
   protected async cmd(ctx: MessageContext, args: string[]): Promise<void> {
     if (!args || args.length < 2) {
-      await SendVK.usage(ctx, `${ctx.userdata.cmdOnly} [level] [message]\n\nСообщение будет отправлено в ЛС паблика всем активным администраторам Arizona Admins с данным уровнем`);
+      await SendVK.usage(ctx, `${ctx.userdata.cmdOnly} [level] [message]\n\nСообщение будет отправлено в ЛС паблика всем активным администраторам Zeno Tools с данным уровнем`);
       return;
     }
 

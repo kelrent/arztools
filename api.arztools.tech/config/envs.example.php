@@ -87,11 +87,11 @@ const SPECIAL_ADMINS_STAFF = [
 		"reprs" => 0, "warns" => 0, "cmpls" => 0,
 	],
 	"Jeffy_Cosmo" => [
-		"post"  => "Разработчик Arizona Tools", "name" => "Александр", "level" => 4,
+		"post"  => "Разработчик Zeno Tools", "name" => "Александр", "level" => 4,
 		"reprs" => 0, "warns" => 0, "cmpls" => 0,
 	],
 	"Jelly_Cosmo" => [
-		"post"  => "Разработчик Arizona Tools", "name" => "Кирилл", "level" => 4,
+		"post"  => "Разработчик Zeno Tools", "name" => "Кирилл", "level" => 4,
 		"reprs" => 0, "warns" => 0, "cmpls" => 0,
 	],
 ];

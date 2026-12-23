@@ -32,7 +32,7 @@ class LogsAPI
             curl_setopt($this->curlHandle, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($this->curlHandle, CURLOPT_HEADER, true);
             curl_setopt($this->curlHandle, CURLOPT_FOLLOWLOCATION, true);
-            curl_setopt($this->curlHandle, CURLOPT_USERAGENT, 'Arizona Tools API/1.0');
+            curl_setopt($this->curlHandle, CURLOPT_USERAGENT, 'Zeno Tools API/1.0');
             curl_setopt($this->curlHandle, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
             curl_setopt($this->curlHandle, CURLOPT_TIMEOUT, self::CURL_TIMEOUT);
             curl_setopt($this->curlHandle, CURLOPT_SSL_VERIFYPEER, false);

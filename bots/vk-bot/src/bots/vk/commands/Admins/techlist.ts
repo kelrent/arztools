@@ -47,7 +47,7 @@ class TechListCommand extends BaseCommand {
   protected async cmd(ctx: MessageContext): Promise<void> {
     const conference = await conferenceService.getConference(ctx.peerId - 2_000_000_000);
     if (!conference) {
-      await SendVK.warn(ctx, 'Беседа не зарегистрирована в Arizona Admins');
+      await SendVK.warn(ctx, 'Беседа не зарегистрирована в Zeno Tools');
       return;
     }
 
@@ -92,7 +92,7 @@ class TechListCommand extends BaseCommand {
         }
       }
 
-      const text = `⚙ Открытое обращение №${tech.id} ⚙\n\n🙎‍♂ Отправитель: ${userNick}\n💻 Отправлено с помощью Arizona Tools\n⏳ Время отправки: ${dateToHuman(new Date(tech.createdAt))}\n\n✉ Сообщение: ${tech.text}\n\n${nicknames}\n\n🗣 Для ответа используйте свайп ("Ответить") или команду /sendtech ${tech.id} [ответ]`;
+      const text = `⚙ Открытое обращение №${tech.id} ⚙\n\n🙎‍♂ Отправитель: ${userNick}\n💻 Отправлено с помощью Zeno Tools\n⏳ Время отправки: ${dateToHuman(new Date(tech.createdAt))}\n\n✉ Сообщение: ${tech.text}\n\n${nicknames}\n\n🗣 Для ответа используйте свайп ("Ответить") или команду /sendtech ${tech.id} [ответ]`;
       const chunks = chunk(text, 2500);
       let i = 0;
       for (const _chunk of chunks) {

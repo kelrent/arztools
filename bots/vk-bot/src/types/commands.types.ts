@@ -77,8 +77,8 @@ export interface ISettingsButton {
   access: number;
   /**
    * Тип доступа:
-   * - **`tools`** - Есть хотя бы один аккаунт в скрипте Arizona Tools
-   * - **`admins`** - Есть аккаунт на сайте Arizona Admins
+   * - **`tools`** - Есть хотя бы один аккаунт в скрипте Zeno Tools
+   * - **`admins`** - Есть аккаунт на сайте Zeno Tools
    * - **`auth`** - Есть аккаунт в Arizona Auth
    * - **`tech`** - Есть аккаунт в Arizona Tech
    * - **`moderation`** - Модератор чата ИЛИ администратор с указанным доступом
@@ -187,8 +187,8 @@ export interface ISettingsCommand {
   access: number;
   /**
    * Тип доступа:
-   * - **`tools`** - Есть хотя бы один аккаунт в скрипте Arizona Tools
-   * - **`admins`** - Есть аккаунт на сайте Arizona Admins
+   * - **`tools`** - Есть хотя бы один аккаунт в скрипте Zeno Tools
+   * - **`admins`** - Есть аккаунт на сайте Zeno Tools
    * - **`auth`** - Есть аккаунт в Arizona Auth
    * - **`tech`** - Есть аккаунт в Arizona Tech
    * - **`moderation`** - Модератор чата ИЛИ администратор с указанным доступом

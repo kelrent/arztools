@@ -32,6 +32,6 @@ $back_btn = $force_button ? '<a class="btn btn-lg btn-primary" href="/login">В�
         </div>
     </div>
     <div class="m-0">
-        <a href="https://arztools.tech/links/ds">Техническая поддержка</a>
+        <a href="http://127.0.0.1:3000/links/ds">Техническая поддержка</a>
     </div>
 </div>

@@ -120,7 +120,7 @@ class HelpCommand extends BaseCommand {
         const adminUser = ctx.userdata.adminUser!;
 
         const adminCommands =
-          '📗 Команды Arizona Admins (/help adm):\n' +
+          '📗 Команды Zeno Tools (/help adm):\n' +
           allCommands
             .filter((cmd) => {
               if (cmd.settings.devOnly) {

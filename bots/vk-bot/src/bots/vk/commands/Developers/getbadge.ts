@@ -47,15 +47,15 @@ class GetBadgeCommand extends BaseCommand {
         for (const user of users) {
           result.push(user.id);
         }
-        await ctx.send([`🎖 Значок «@arztools (${badgeInfo.name})» есть у ${usersString}`, JSON.stringify(result)].join('\n'));
+        await ctx.send([`🎖 Значок «${badgeInfo.name}» есть у ${usersString}`, JSON.stringify(result)].join('\n'));
       } else {
         const result = users.length < 100 ? users.map((user, i) => `${i + 1}) @id${user.vk_id}(${user.login || 'Неизвестный'}) [ID: ${user.id} | ${user.last_tools_ver}]`) : [];
-        await ctx.send([`🎖 Значок «@arztools (${badgeInfo.name})» есть у ${usersString}`, result.join('\n')].join('\n'), {
+        await ctx.send([`🎖 Значок «${badgeInfo.name}» есть у ${usersString}`, result.join('\n')].join('\n'), {
           disable_mentions: 1
         });
       }
     } else {
-      await SendVK.danger(ctx, `Значок «@arztools (${badgeInfo.name})» ещё нет ни у кого!`);
+      await SendVK.danger(ctx, `Значок «${badgeInfo.name}» ещё нет ни у кого!`);
     }
   }
 }

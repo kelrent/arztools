@@ -6,7 +6,7 @@ import authService from '~/services/auth.service';
 
 export const WELCOME_MESSAGE = {
   message: [
-    '👋 Приветствую! Я бот проекта Arizona Tools',
+    '👋 Приветствую! Я бот проекта Zeno Tools',
     'Этот чат создан не для общения, здесь я могу только выполнять ваши команды',
     '',
     'Чтобы узнать список доступных команд, введите /help'

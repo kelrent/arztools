@@ -7,7 +7,7 @@ import noop from '~/helpers/noop';
 class VerCommand extends BaseCommand {
   constructor() {
     super({
-      data: { name: 'ver', description: 'Информция по актуальной версии Arizona Tools' },
+      data: { name: 'ver', description: 'Информция по актуальной версии Zeno Tools' },
       beforeExecute: [],
       settings: {
         chatsId: [],

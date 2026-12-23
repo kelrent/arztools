@@ -17,13 +17,13 @@ export default async (ctx: MessageContext, next: NextMiddleware) => {
 
     if (Number(adminUser?.access) < 7) {
       if (!ctx.userdata.button?.settings.devOnly && (serverSettings === null || settingsKey === 0)) {
-        return await sendVK.warn(ctx, `Для сервера '${serverName}' не найдено настроек в Arizona Admins!`);
+        return await sendVK.warn(ctx, `Для сервера '${serverName}' не найдено настроек в Zeno Tools!`);
       }
 
       if (!ctx.userdata.button.settings.devOnly && !serverSettings['connected']) {
         return await sendVK.warn(
           ctx,
-          `Сервер '${serverName}' не подключен к системе Arizona Admins!\nДля подключения нашей системы руководство Вашего сервера всегда может обратиться в нашу [arztools|Техническую Поддержку]!`
+          `Сервер '${serverName}' не подключен к системе Zeno Tools!\nДля подключения нашей системы руководство Вашего сервера всегда может обратиться в нашу [arztools|Техническую Поддержку]!`
         );
       }
 
@@ -46,7 +46,7 @@ export default async (ctx: MessageContext, next: NextMiddleware) => {
     }
 
     if ((adminUser?.accept !== 1 && Number(adminUser?.access) <= 0) || adminUser?.server === 0) {
-      return await sendVK.danger(ctx, 'Ваш аккаунт в Arizona Admins отключен или не настроен! Обратитесь к руководству своего сервера!');
+      return await sendVK.danger(ctx, 'Ваш аккаунт в Zeno Tools отключен или не настроен! Обратитесь к руководству своего сервера!');
     }
   }
 

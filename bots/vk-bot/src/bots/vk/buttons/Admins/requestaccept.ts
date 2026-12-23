@@ -31,7 +31,7 @@ class RequestAcceptButton extends BaseButton {
 
   protected async cmd(ctx: MessageContext): Promise<void> {
     if (!ctx.userdata.adminUser) {
-      await SendVK.danger(ctx, 'Вы не найдены в системе Arizona Admins!');
+      await SendVK.danger(ctx, 'Вы не найдены в системе Zeno Tools!');
       return;
     }
 
@@ -56,14 +56,14 @@ class RequestAcceptButton extends BaseButton {
       let ft = false;
       const text = {
         lvl: '? LVL',
-        accessLogin: '🚫 Не использует Arizona Tools',
+        accessLogin: '🚫 Не использует Zeno Tools',
         ip: '🚫 Нет информации о IP-Адресах',
         serial: '🚫 Нет информации о серийных номерах',
         button: null as any
       };
       if (ctx.userdata.toolsUser) {
         const inGame = Date.now() / 1000 - new Date(ctx.userdata.toolsUser.updated).getTime() / 1000 < 300;
-        text['accessLogin'] = inGame ? '✅ В сети с Arizona Tools' : '🚫 Имеет аккаунт, но не в сети с Arizona Tools';
+        text['accessLogin'] = inGame ? '✅ В сети с Zeno Tools' : '🚫 Имеет аккаунт, но не в сети с Zeno Tools';
         text['lvl'] = `${ctx.userdata.toolsUser.level} LVL`;
         if (inGame) {
           if (ctx.userdata.toolsUser.v_ip === ctx.userdata.toolsUser.l_ip) {

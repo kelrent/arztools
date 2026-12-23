@@ -1,0 +1,2 @@
+local/*.bat text eol=crlf
+moonloader/ZenoTools.lua -text

@@ -179,7 +179,7 @@ if ($step === 2) {
 		"❗ Запрос аццепта",
 		"",
 		"👥 Администратор: @id{$userinfo->vk_id} ({$nick}) [{$gameinfo->level} LVL]",
-		"🎮 Запрошено с помощью Arizona Tools",
+		"🎮 Запрошено с помощью Zeno Tools",
 		"",
 		$information,
 		"",

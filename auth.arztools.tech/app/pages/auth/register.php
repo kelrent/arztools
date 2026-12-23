@@ -15,7 +15,7 @@ if (isset($_GET['remove']) && $_GET['remove'] === 'vk') {
     arz_redirect('/register/', true);
 }
 
-$auth_redirect = 'https://auth.arztools.tech/register';
+$auth_redirect = 'http://auth.zeno.localhost:8082/register';
 
 $vk_connected = false;
 $discord_connected = false;
@@ -50,7 +50,7 @@ if (isset($_GET['code']) && isset($_GET['state']) && $_GET['state'] == 'vk-regis
             $is_exist = $stmt->fetch(PDO::FETCH_ASSOC);
 
             if ($is_exist) {
-                arz_get_exit('Подключенный VK уже привязан к аккаунту ' . $is_exist['login'] . ' [#' . $is_exist['id'] . '].<br>Попробуйте авторизоваться через VK или обратитесь в <a target="_blank" href="https://arztools.tech/links/ds">поддержку</a>');
+                arz_get_exit('Подключенный VK уже привязан к аккаунту ' . $is_exist['login'] . ' [#' . $is_exist['id'] . '].<br>Попробуйте авторизоваться через VK или обратитесь в <a target="_blank" href="http://127.0.0.1:3000/links/ds">поддержку</a>');
             }
 
             $_SESSION['vk_data'] = [
@@ -115,7 +115,7 @@ if (isset($_GET['code']) && isset($_GET['state']) && $_GET['state'] == 'vk-regis
     $is_exist = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($is_exist) {
-        arz_get_exit('Подключенный Discord уже привязан к аккаунту ' . $is_exist['login'] . ' [#' . $is_exist['id'] . '].<br>Попробуйте авторизоваться через Discord или обратитесь в <a target="_blank" href="https://arztools.tech/links/ds">поддержку</a>');
+        arz_get_exit('Подключенный Discord уже привязан к аккаунту ' . $is_exist['login'] . ' [#' . $is_exist['id'] . '].<br>Попробуйте авторизоваться через Discord или обратитесь в <a target="_blank" href="http://127.0.0.1:3000/links/ds">поддержку</a>');
     }
 
     $_SESSION['discord_data'] = [

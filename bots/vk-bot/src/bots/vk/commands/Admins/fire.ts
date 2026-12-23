@@ -55,7 +55,7 @@ class FireCommand extends BaseCommand {
 
     const admin = await adminsService.getFindAdmin(user, Number(ctx.userdata.adminUser?.server));
     if (!admin) {
-      await SendVK.danger(ctx, `Пользователь не зарегистрирован в Arizona Admins`);
+      await SendVK.danger(ctx, `Пользователь не зарегистрирован в Zeno Tools`);
       return;
     }
 

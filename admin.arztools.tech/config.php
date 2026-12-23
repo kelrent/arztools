@@ -2,7 +2,11 @@
 require_once "lib/EnvLoader.php";
 require_once "lib/rb.php";
 
-EnvLoader::load();
+EnvLoader::load(getenv('ZENO_ENV') ?: null);
+if (getenv('ZENO_SITE')) {
+    EnvLoader::set('BOT_MAIN_TOKEN', getenv('VK_GROUP_TOKEN'));
+    EnvLoader::set('USERBOT_TOKEN', getenv('VK_GROUP_TOKEN'));
+}
 
 ini_set('session.cookie_lifetime', 24 * 60 * 60);
 ini_set('session.gc_maxlifetime', 24 * 60 * 60);
@@ -10,7 +14,7 @@ session_set_cookie_params(24 * 60 * 60);
 
 session_start();
 
-define('SIDE_BAR_NAME', 'Admins ' . (EnvLoader::isProduction() ? "" : "<span class='text-secondary'>(β)</span>"));
+define('SIDE_BAR_NAME', 'Zeno Tools');
 define('SITE_DOMAIN', EnvLoader::get('SITE_DOMAIN', (EnvLoader::isProduction() ? "admin" : "a-test") . ".arztools.tech"));
 
 define('VK_CLIENT_ID', EnvLoader::get('VK_CLIENT_ID'));
@@ -155,9 +159,9 @@ function head(string|null $title)
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <?php
     if ($title) {
-        echo "<title id='siteTitle'>" . $title . " - Arizona Admins</title>";
+        echo "<title id='siteTitle'>" . $title . " - Zeno Tools</title>";
     } else {
-        echo "<title id='siteTitle'>Arizona Admins</title>";
+        echo "<title id='siteTitle'>Zeno Tools</title>";
     }
 }
 
@@ -177,7 +181,7 @@ function sidebar($userAccess)
     <div class="sidebar-wrapper" data-simplebar="true">
         <div class="sidebar-header" style="user-select: none;">
             <div>
-                <img src="assets/images/logo.svg" class="logo-icon" alt="Arizona Admins" style="filter: none; ">
+                <img src="assets/images/logo.svg" class="logo-icon" alt="Zeno Tools" style="filter: none; ">
             </div>
             <div>
                 <h4 class="logo-text" style="margin-top: 5px; font-weight: 500;">
@@ -300,7 +304,7 @@ function footer()
         <i class='bx bxs-up-arrow-alt'></i>
     </a>
     <footer class="page-footer">
-        <p class="mb-0" style="color: #666">Arizona Admins © 2022 - 2025</p>
+        <p class="mb-0" style="color: #666">Zeno Tools © 2022 - 2025</p>
     </footer>
 <?php
 }

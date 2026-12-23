@@ -94,7 +94,7 @@ class InviteCommand extends BaseCommand {
     const adminUser = ctx.userdata.adminUser;
 
     if (!adminUser || adminUser.access === 0 || adminUser.accept === 0) {
-      SendVK.warn(ctx, 'Ваш аккаунт в Arizona Admins отключен или не настроен! Обратитесь к руководству своего сервера!');
+      SendVK.warn(ctx, 'Ваш аккаунт в Zeno Tools отключен или не настроен! Обратитесь к руководству своего сервера!');
       return;
     }
 

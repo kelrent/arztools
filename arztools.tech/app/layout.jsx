@@ -1,24 +1,21 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Arizona Tools — Помощник администратора для Arizona Online",
+  title: "Zeno Tools — Помощник администратора для Arizona Swag",
   description:
-    "Arizona Tools — Передовое и бесплатное программное обеспечение для администрации на проектах Arizona Online, Rodina Online и Arizona V, созданное при поддержке разработчиков Arizona Games",
+    "Zeno Tools — Локальный помощник администрации Arizona Swag",
   keywords: [
     "Arizona RP",
-    "Rodina RP",
-    "Arizona V",
     "Arizona Games",
-    "Arizona Online",
-    "Rodina Online",
+    "Arizona Swag",
     "Role Play",
     "админка",
     "администрирование",
     "samp",
     "самп",
     "gta",
-    "arizona tools",
-    "аризона тулс",
+    "Zeno Tools",
+    "Zeno Tools",
     "моды samp",
     "скрипты samp",
     "скачать"
@@ -26,27 +23,27 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    url: "https://arztools.tech",
-    title: "Arizona Tools — Помощник администратора для Arizona Online",
+    url: "http://127.0.0.1:3000",
+    title: "Zeno Tools — Помощник администратора для Arizona Swag",
     description:
-      "Arizona Tools — Передовое и бесплатное программное обеспечение для администрации на проектах Arizona Online, Rodina Online и Arizona V, созданное при поддержке разработчиков Arizona Games",
+      "Zeno Tools — Локальный помощник администрации Arizona Swag",
     images: [
       {
-        url: "https://arztools.tech/preview.png",
+        url: "http://127.0.0.1:3000/preview.png",
         width: 1200,
         height: 630,
-        alt: "Arizona Tools",
+        alt: "Zeno Tools",
         type: "image/png"
       }
     ],
-    siteName: "Arizona Tools"
+    siteName: "Zeno Tools"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arizona Tools — Помощник администратора для Arizona Online",
+    title: "Zeno Tools — Помощник администратора для Arizona Swag",
     description:
-      "Arizona Tools — Передовое и бесплатное программное обеспечение для администрации на проектах Arizona Online, Rodina Online и Arizona V, созданное при поддержке разработчиков Arizona Games",
-    images: ["https://arztools.tech/preview.png"]
+      "Zeno Tools — Локальный помощник администрации Arizona Swag",
+    images: ["http://127.0.0.1:3000/preview.png"]
   },
   icons: {
     icon: "/favicons/favicon-96x96.png",
@@ -56,7 +53,7 @@ export const metadata = {
   manifest: "/favicons/site.webmanifest",
   robots: "index, follow",
   appleWebApp: {
-    title: "Arizona Tools"
+    title: "Zeno Tools"
   }
 };
 
@@ -77,10 +74,10 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
-              "name": "Arizona Tools",
-              "url": "https://arztools.tech",
+              "name": "Zeno Tools",
+              "url": "http://127.0.0.1:3000",
               "description":
-                "Передовое и бесплатное программное обеспечение для администрации на проектах Arizona Online, Rodina Online и Arizona V, созданное при поддержке разработчиков Arizona Games",
+                "Локальный помощник администрации Arizona Swag",
               "applicationCategory": "DeveloperApplication",
               "operatingSystem": "All",
               "author": {

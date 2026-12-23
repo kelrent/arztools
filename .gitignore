@@ -35,3 +35,11 @@ tmp/
 # Database dumps
 /database.zip
 /arizona_*.sql
+# Zeno Tools private runtime
+/local/config.env
+/local/runtime/
+/local/data/
+/local/run/
+/local/admins.json
+/arztools.tech/.next/
+/bots/vk-bot/generated/

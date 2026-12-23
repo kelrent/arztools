@@ -32,12 +32,12 @@ export default async (ctx: MessageEventContext, next: NextMiddleware) => {
 
     if (Number(adminUser?.access) < 7) {
       if (!button.settings.devOnly && (serverSettings === null || settingsKey === 0)) {
-        await vk.snackbar(ctx, `⚠️ Для сервера '${serverName}' не найдено настроек в Arizona Admins!`);
+        await vk.snackbar(ctx, `⚠️ Для сервера '${serverName}' не найдено настроек в Zeno Tools!`);
         return;
       }
 
       if (!button.settings.devOnly && !serverSettings['connected']) {
-        await vk.snackbar(ctx, `⚠️ Сервер '${serverName}' не подключен к системе Arizona Admins!`);
+        await vk.snackbar(ctx, `⚠️ Сервер '${serverName}' не подключен к системе Zeno Tools!`);
         return;
       }
 
@@ -60,7 +60,7 @@ export default async (ctx: MessageEventContext, next: NextMiddleware) => {
     }
 
     if ((adminUser?.accept !== 1 && Number(adminUser?.access) <= 0) || adminUser?.server === 0) {
-      await vk.snackbar(ctx, '❌ Ваш аккаунт Arizona Admins не настроен!');
+      await vk.snackbar(ctx, '❌ Ваш аккаунт Zeno Tools не настроен!');
       return;
     }
   }

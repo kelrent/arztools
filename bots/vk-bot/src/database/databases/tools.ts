@@ -46,26 +46,26 @@ const initTools = async () => {
     await tools.raw('SET SESSION character_set_client = utf8mb4');
     await tools.raw('SET SESSION character_set_connection = utf8mb4');
     await tools.raw('SET SESSION character_set_results = utf8mb4');
-    logger.success('База данных Arizona Tools подключена!');
+    logger.success('База данных Zeno Tools подключена!');
   } catch (error) {
-    logger.error('Не удалось подключиться к базе данных Arizona Tools:', error);
+    logger.error('Не удалось подключиться к базе данных Zeno Tools:', error);
     throw error;
   }
 };
 
 tools.on('query-error', (error: any) => {
   if (error.code === 'PROTOCOL_PACKETS_OUT_OF_ORDER' || error.code === 'ECONNRESET' || error.code === 'PROTOCOL_CONNECTION_LOST') {
-    logger.warn('Ошибка соединения с Arizona Tools:', error.message);
+    logger.warn('Ошибка соединения с Zeno Tools:', error.message);
   } else {
-    logger.error('Ошибка запроса к Arizona Tools:', error);
+    logger.error('Ошибка запроса к Zeno Tools:', error);
   }
 });
 
 try {
   await initTools();
 } catch (error) {
-  logger.error('Критическая ошибка подключения к Arizona Tools:', error);
-  process.exit(0);
+  logger.error('Критическая ошибка подключения к Zeno Tools:', error);
+  throw Object.assign(new Error('Connection failed: tools'), { service: 'tools', cause: error });
 }
 
 export default tools;

@@ -51,7 +51,7 @@ $isVC = false;
 $vk_user = [ 
 	"first_name" => null,
 	"last_name" => null,
-	"full_name" => "Arizona Tools",
+	"full_name" => "Zeno Tools",
 	"avatar" => DEFAULT_USER_AVATAR_URL,
 	"url" => "https://vk.ru/arztools"
 ];
@@ -233,7 +233,7 @@ if (is_object($gameinfo)) {
 		$ip_info = checkIP($user_ip, [ "lat", "lon" ]);
 		VK_sendMessage(
 			$userinfo->vk_id,
-			"⚠ Внимание! Мы заметили, что кто-то (надеемся, что это вы) авторизовался в Arizona Tools с нового устройства. Если это не были вы, пожалуйста, как можно скорее измените свой код авторизации в вашем личном кабинете на сайте: https://auth.arztools.tech/profile\n\nАккаунт: {$nick} (сервер №{$server_id})\nIP-адрес: {$user_ip}",
+			"⚠ Внимание! Мы заметили, что кто-то (надеемся, что это вы) авторизовался в Zeno Tools с нового устройства. Если это не были вы, пожалуйста, как можно скорее измените свой код авторизации в вашем личном кабинете на сайте: https://auth.arztools.tech/profile\n\nАккаунт: {$nick} (сервер №{$server_id})\nIP-адрес: {$user_ip}",
 			null,
 			@$ip_info["lat"],
 			@$ip_info["lon"]

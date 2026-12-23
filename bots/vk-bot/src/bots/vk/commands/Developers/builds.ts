@@ -9,7 +9,7 @@ class BuildsCommand extends BaseCommand {
     super({
       data: {
         name: 'builds',
-        description: 'Используемые версии Arizona Tools'
+        description: 'Используемые версии Zeno Tools'
       },
       beforeExecute: [],
       settings: {

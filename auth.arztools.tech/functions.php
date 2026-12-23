@@ -109,7 +109,7 @@ function arz_session_unset($db): void
     $backtrace = debug_backtrace();
     $tmm_back = $backtrace[0]['file'] . ':' . $backtrace[0]['line'];
     endSession($db, $_COOKIE['jwt']);
-    setcookie("jwt", "", time() + (86400 * 7), "/", "." . ARZ_DOMAIN . "." . ARZ_ZONE, false, true);
+    setcookie("jwt", "", 1, "/", getenv("ZENO_SITE") ? "" : "." . ARZ_DOMAIN . "." . ARZ_ZONE, false, true);
     session_unset();
 }
 
@@ -409,14 +409,14 @@ function createLog()
         ':action' => $_ACTION,
         ':ip' => getIpAddress(),
         ':user_agent' => $_SERVER['HTTP_USER_AGENT'],
-        ':post_array' => ProtectString(json_encode(@$_POST)),
-        ':get_array' => ProtectString(json_encode(@$_GET)),
-        ':user_info' => json_encode($_USER),
+        ':post_array' => ProtectString(getenv('ZENO_SITE') ? '{}' : json_encode(@$_POST)),
+        ':get_array' => ProtectString(getenv('ZENO_SITE') ? '{}' : json_encode(@$_GET)),
+        ':user_info' => getenv('ZENO_SITE') ? '{}' : json_encode($_USER),
         ':ru_action' => 'no',
         ':record_id' => 0,
         ':server' => $_USER['server'] ?? -1,
-        ':request_uri' => $_SERVER['REQUEST_URI'],
-        ':session_id' => @session_id(),
+        ':request_uri' => getenv('ZENO_SITE') ? explode('?', $_SERVER['REQUEST_URI'])[0] : $_SERVER['REQUEST_URI'],
+        ':session_id' => getenv('ZENO_SITE') ? '' : @session_id(),
         ':request_method' => ARZ_REQUEST_METHOD,
         ':domain' => $_SERVER['SERVER_NAME']
     ];

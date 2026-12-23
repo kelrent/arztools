@@ -174,7 +174,7 @@ if ($step === 2) {
 		"",
 		"➖ Администратор: @id{$userinfo->vk_id} ({$nick})",
 		"➖ Игровой уровень: {$gameinfo->level}",
-		"➖ Запрошено через @arztools (Arizona Tools)",
+		"➖ Запрошено через @arztools (Zeno Tools)",
 		"➖ Входов c текущего серийника: {$serial_count}",
 		"➖ Входов c текущего IP: {$ip_count}",
 		"",

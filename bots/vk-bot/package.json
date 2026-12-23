@@ -1,8 +1,8 @@
 {
   "name": "vk-bot",
   "version": "1.0.0",
-  "description": "Arizona Tools Bot",
-  "author": "Arizona Tools",
+  "description": "Zeno Tools Bot",
+  "author": "Zeno Tools",
   "main": "src/app.ts",
   "type": "module",
   "license": "ISC",
@@ -17,7 +17,9 @@
   },
   "keywords": [],
   "dependencies": {
+    "@prisma/adapter-mariadb": "6.18.0",
     "@prisma/client": "^6.16.2",
+    "@prisma/internals": "6.18.0",
     "@types/string-similarity": "^4.0.2",
     "aes-js": "^3.1.2",
     "axios": "^1.12.2",

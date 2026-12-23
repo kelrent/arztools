@@ -60,7 +60,7 @@ class MyInfoCommand extends BaseCommand {
 
   protected async cmd(ctx: MessageContext, _args: string[]): Promise<void> {
     if (!ctx.userdata.adminUser) {
-      await SendVK.danger(ctx, 'Вы не зарегистрированы в Arizona Admins');
+      await SendVK.danger(ctx, 'Вы не зарегистрированы в Zeno Tools');
       return;
     }
 
@@ -99,12 +99,12 @@ class MyInfoCommand extends BaseCommand {
       }
 
       if (!findUser) {
-        await ctx.reply(`👽 ${vkName !== null ? `[id${userId}|${vkName}]` : `${args.nick}`} с сервера ${serverInfo.shortName} [№${args.server}] не найден в БД Arizona Admins!`);
+        await ctx.reply(`👽 ${vkName !== null ? `[id${userId}|${vkName}]` : `${args.nick}`} с сервера ${serverInfo.shortName} [№${args.server}] не найден в БД Zeno Tools!`);
         return;
       }
     } else {
       if (!ctx.userdata.adminUser.nick) {
-        await SendVK.danger(ctx, 'У Вас не установлен никнейм в Arizona Admins!');
+        await SendVK.danger(ctx, 'У Вас не установлен никнейм в Zeno Tools!');
         return;
       }
 

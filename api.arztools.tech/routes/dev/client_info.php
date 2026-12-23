@@ -28,7 +28,7 @@ function displayFileSection($title, $data, $hl = true)
         $lines = preg_split("/\s{2,}/", $data);
         if ($hl) {
             foreach ($lines as &$line) {
-                if (preg_match("/(Arizona Tools|arztools)/i", $line)) {
+                if (preg_match("/(Zeno Tools|arztools)/i", $line)) {
                     $line = "<span class='highlight'>{$line}</span>";
                 }
             }

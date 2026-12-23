@@ -11,7 +11,7 @@ if (isMobile()) {
 		return [
 			"icon" => "PHONE",
 			"title" => "Мобильный привет!",
-			"text" => "Вы зашли в игру с мобильной версии Arizona Tools, и за это мы дарим Вам уникальный значок!"
+			"text" => "Вы зашли в игру с мобильной версии Zeno Tools, и за это мы дарим Вам уникальный значок!"
 		];
 	}
 }
@@ -70,13 +70,13 @@ if ($DATE == "17-09" && $game === "Rodina RP") {
 	}
 }
 
-// Выдача значка дня рождения Arizona Tools
+// Выдача значка дня рождения Zeno Tools
 if ($DATE == "27-09") {
 	$badge_action = giveToolsBadge($userinfo, 9);
 	if ($badge_action === BadgeAction::OK) {
 		return [
 			"icon" => "GIFT",
-			"title" => "Arizona Tools | Нам 3 года!",
+			"title" => "Zeno Tools | Нам 3 года!",
 			"text" => "Сегодня наш проект празднует свою третью годовщину. Спасибо за ваше доверие, дальше - больше! Праздничный значок уже у вас в профиле"
 		];
 	}

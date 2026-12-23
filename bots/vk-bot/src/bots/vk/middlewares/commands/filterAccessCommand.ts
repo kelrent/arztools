@@ -33,7 +33,7 @@ export default async (ctx: MessageContext, next: NextMiddleware) => {
       }
 
       if (ctx.peerId === VK_CHAT_USERS && !vk.isDeveloper(ctx.senderId)) {
-        return await SendVK.danger(ctx, 'Использование команд Arizona Admins в данной конференции запрещено');
+        return await SendVK.danger(ctx, 'Использование команд Zeno Tools в данной конференции запрещено');
       }
 
       if (adminUser.access >= access) {
@@ -44,7 +44,7 @@ export default async (ctx: MessageContext, next: NextMiddleware) => {
     }
     case 'tools': {
       if (!toolsUser) {
-        return await SendVK.danger(ctx, 'Вы не пользователь Arizona Tools!');
+        return await SendVK.danger(ctx, 'Вы не пользователь Zeno Tools!');
       }
 
       if (toolsUser.level >= access) {

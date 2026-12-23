@@ -56,8 +56,8 @@ class DatabaseHealthChecker {
   public async checkAllConnections(): Promise<void> {
     const connections: Array<{ name: string; connection: any }> = [
       { name: 'Arizona Auth', connection: auth },
-      { name: 'Arizona Tools', connection: tools },
-      { name: 'Arizona Admins', connection: admins },
+      { name: 'Zeno Tools', connection: tools },
+      { name: 'Zeno Tools', connection: admins },
       { name: 'Arizona Leaders', connection: leaders },
       { name: 'Prisma VKBot', connection: prisma }
     ];
@@ -104,11 +104,11 @@ class DatabaseHealthChecker {
         break;
       case 'tools':
         connection = tools;
-        fullName = 'Arizona Tools';
+        fullName = 'Zeno Tools';
         break;
       case 'admins':
         connection = admins;
-        fullName = 'Arizona Admins';
+        fullName = 'Zeno Tools';
         break;
       case 'leaders':
         connection = leaders;

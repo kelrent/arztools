@@ -29,7 +29,7 @@ class MeServerCommand extends BaseCommand {
 
   protected async cmd(ctx: MessageContext, args: string[]): Promise<void> {
     if (!ctx.userdata.adminUser) {
-      await SendVK.danger(ctx, 'Вы не найдены в системе Arizona Admins!');
+      await SendVK.danger(ctx, 'Вы не найдены в системе Zeno Tools!');
       return;
     }
 

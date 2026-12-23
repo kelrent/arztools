@@ -65,7 +65,7 @@ try {
   await initAuth();
 } catch (error) {
   logger.error('Критическая ошибка подключения к Arizona Auth:', error);
-  process.exit(0);
+  throw Object.assign(new Error('Connection failed: auth'), { service: 'auth', cause: error });
 }
 
 export default auth;

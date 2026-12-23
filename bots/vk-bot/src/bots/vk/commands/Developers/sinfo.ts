@@ -29,7 +29,7 @@ class SInfoCommand extends BaseCommand {
 
   protected async cmd(ctx: MessageContext, args: string[]): Promise<void> {
     if (!ctx.userdata.adminUser || ctx.userdata.adminUser.access < 7) {
-      await SendVK.warn(ctx, 'Использовать команду может только команда Arizona Tools!');
+      await SendVK.warn(ctx, 'Использовать команду может только команда Zeno Tools!');
       return;
     }
 
@@ -86,7 +86,7 @@ class SInfoCommand extends BaseCommand {
       array.push('');
       array.push(`✅ Подключено серверов - ${connected} шт.`);
       array.push(`❌ Не подключено серверов - ${disconnected} шт.`);
-      await ctx.send('🛠️ Техническая информация по серверам Arizona Admins\n\n' + array.join('\n'));
+      await ctx.send('🛠️ Техническая информация по серверам Zeno Tools\n\n' + array.join('\n'));
       return;
     } else {
       if (args.length < 1 || args.length > 1) {
@@ -117,7 +117,7 @@ class SInfoCommand extends BaseCommand {
       stringText.push(`Номер сервера: ${server.number} [DBID: ${server.id}]`);
       stringText.push(`IP-Адрес в БД: ${server.address || 'Не указан'}`);
       stringText.push('');
-      stringText.push('👮 Настройки Arizona Admins 👮');
+      stringText.push('👮 Настройки Zeno Tools 👮');
       stringText.push('');
       stringText.push(`Никнейм для аццептов: ${settings.accept_nick ?? 'Не установлено'}`);
       stringText.push(`Статус подключения: ${settings.connected ? '✔️ Подключен' : '❌ Не подключен'}`);
